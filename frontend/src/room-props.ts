@@ -1,11 +1,25 @@
 import type { TileItem } from "./types";
 
 const solidDecor = new Set(["bonsai_pot", "monstera_plant", "candle", "desk_lamp", "floor_lamp"]);
-const seatProps = new Set(["office_chair", "sofa_2seat"]);
+const seatProps = new Set(["office_chair", "sofa_2seat", "beanbag"]);
+const seatFrames: Record<string, { y: number; height: number }> = {
+  office_chair: { y: 5, height: 27 },
+  sofa_2seat: { y: 5, height: 27 },
+  beanbag: { y: 9, height: 23 },
+};
 const propKey = (tile: TileItem) => tile.meta?.trim().toLowerCase() ?? "";
 export const isSeat = (tile: TileItem) => tile.type === "FURNITURE" && seatProps.has(propKey(tile));
 export const isSolidTile = (tile: TileItem) => tile.type === "WALL" || tile.type === "DESK" || tile.type === "FURNITURE" ||
   (tile.type === "DECOR" && solidDecor.has(propKey(tile)));
+
+export function seatAvatarFrame(tile: TileItem, tileSize: number) {
+  const frame = seatFrames[propKey(tile)] ?? { y: 5, height: 27 };
+  const scale = tileSize / 32;
+  return {
+    y: Math.round(frame.y * scale),
+    height: Math.round(frame.height * scale),
+  };
+}
 
 export function drawSpecialProp(
   ctx: CanvasRenderingContext2D,

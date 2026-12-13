@@ -12,12 +12,14 @@ import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 import { apiRequest, WS_URL } from "../api";
 import { avatarUrl } from "../avatar";
-import { drawRoomFloor, drawRoomTexture } from "../room-textures";
-import { drawSpecialProp, isSeat, isSolidTile } from "../room-props";
-import { isTable, TABLE_ITEMS, tableItems } from "../room-tables";
+import { drawDeskNameplate, drawRoomFloor, drawRoomTexture } from "../room-textures";
+import { drawSpecialProp, isSeat, isSolidTile, seatAvatarFrame } from "../room-props";
+import { assignedDeskUser, isTable, TABLE_ITEMS, tableItems } from "../room-tables";
+import { DECOR_ITEMS, FURNITURE_ITEMS } from "../room-items";
 import { ArcadeModal, type ArcadeGameId } from "./ArcadeModal";
 import { FriendsDrawer } from "./FriendsDrawer";
 import { DeskCustomizer } from "./DeskCustomizer";
+import { SpritePreview } from "./SpritePreview";
 import { useRoomDaylight } from "../room-daylight";
 import "./room-ui.css";
 import type {
@@ -63,38 +65,6 @@ const BUBBLE_TTL_MS = 5000;
 const STEP_COOLDOWN_MS = 320;
 const BOT_USER_ID = -1;
 
-const FURNITURE_ITEMS = [
-  "single_bed",
-  "bookshelf",
-  "wardrobe",
-  "gaming_desk",
-  "sofa_2seat",
-  "mini_fridge",
-  "guitar_stand",
-  "standing_desk",
-  "whiteboard",
-  "coffee_machine",
-  "server_rack",
-  "office_chair",
-];
-
-const DECOR_ITEMS = [
-  "persian_rug",
-  "floor_lamp",
-  "monstera_plant",
-  "beanbag",
-  "vinyl_turntable",
-  "cat_bed",
-  "string_lights",
-  "server_mat",
-  "matcha_latte",
-  "bonsai_pot",
-  "pixel_trophy",
-  "retro_handheld",
-  "desk_lamp",
-  "candle",
-];
-
 function parseLayout(raw: string): TileItem[] {
   try {
     const parsed = JSON.parse(raw || "[]");
@@ -120,44 +90,7 @@ function drawTile(ctx: CanvasRenderingContext2D, tile: TileItem, daylight: boole
       ctx.fillStyle = "#92400e";
       ctx.fillRect(tx, ty + 4, size, size - 8);
     }
-    if (tile.meta?.startsWith("desk:")) {
-      ctx.fillStyle = "#fef3c7";
-      ctx.font = "7px monospace";
-      ctx.textAlign = "center";
-      ctx.fillText(
-        tile.meta.slice(5, 10),
-        tile.x * TILE_SIZE + TILE_SIZE / 2,
-        tile.y * TILE_SIZE + 19
-      );
-    }
-  } else if (tile.type === "FURNITURE") {
-    ctx.fillStyle = "#78350f";
-    ctx.strokeStyle = "#d97706";
-    ctx.lineWidth = 1;
-    ctx.fillRect(tx, ty, size, size);
-    ctx.strokeRect(tx, ty, size, size);
-    ctx.fillStyle = "#fef3c7";
-    ctx.font = "bold 7px monospace";
-    ctx.textAlign = "center";
-    ctx.fillText(
-      (tile.meta || "FURN").slice(0, 5).toUpperCase(),
-      tile.x * TILE_SIZE + TILE_SIZE / 2,
-      tile.y * TILE_SIZE + 19
-    );
-  } else if (tile.type === "DECOR") {
-    ctx.fillStyle = "rgba(16, 185, 129, 0.14)";
-    ctx.strokeStyle = "#10b981";
-    ctx.lineWidth = 1;
-    ctx.fillRect(tx + 2, ty + 2, size - 4, size - 4);
-    ctx.strokeRect(tx + 2, ty + 2, size - 4, size - 4);
-    ctx.fillStyle = "#a7f3d0";
-    ctx.font = "7px monospace";
-    ctx.textAlign = "center";
-    ctx.fillText(
-      (tile.meta || "DECOR").slice(0, 5),
-      tile.x * TILE_SIZE + TILE_SIZE / 2,
-      tile.y * TILE_SIZE + 18
-    );
+    drawDeskNameplate(ctx, tile, TILE_SIZE);
   } else if (tile.type === "ARCADE") {
     ctx.fillStyle = "#b45309";
     ctx.strokeStyle = "#f59e0b";
@@ -193,7 +126,8 @@ function drawAvatar(
   drawX: number,
   drawY: number,
   isSelf: boolean,
-  shielded: boolean
+  shielded: boolean,
+  seatFrame?: { y: number; height: number },
 ) {
   const px = drawX * TILE_SIZE + TILE_SIZE / 2;
   const py = drawY * TILE_SIZE + TILE_SIZE / 2;
@@ -215,8 +149,10 @@ function drawAvatar(
     avatarImages.set(url, image);
   }
   if (image.complete && image.naturalWidth) {
+    const offset = seatFrame?.y ?? (player.seated ? 5 : 0);
+    const height = seatFrame?.height ?? (player.seated ? TILE_SIZE - 5 : TILE_SIZE);
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(image, Math.round(px - TILE_SIZE / 2), Math.round(py - TILE_SIZE / 2 + (player.seated ? 5 : 0)), TILE_SIZE, player.seated ? TILE_SIZE - 5 : TILE_SIZE);
+    ctx.drawImage(image, Math.round(px - TILE_SIZE / 2), Math.round(py - TILE_SIZE / 2 + offset), TILE_SIZE, height);
   } else {
     ctx.fillStyle = isSelf ? "#f59e0b" : isBot ? "#a1a1aa" : "#10b981";
     ctx.beginPath();
@@ -311,7 +247,7 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
   }, []);
 
   const assignedDesks = isGuest ? [] : tiles.filter(t =>
-    t.type === "DESK" && t.meta?.trim().toLowerCase() === `desk:${user.username.toLowerCase()}`);
+    t.type === "DESK" && assignedDeskUser(t.meta)?.toLowerCase() === user.username.toLowerCase());
   const deskStillAssigned = focusedDesk && assignedDesks.some(d => d.x === focusedDesk.x && d.y === focusedDesk.y);
   const currentTile = tiles.find((t) => t.x === coords.x && t.y === coords.y);
   const cabinet = currentTile?.type === "ARCADE" ? currentTile.meta?.toUpperCase() ?? "REFLEX" : null;
@@ -322,11 +258,14 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
   const tableAddOptions = TABLE_ITEMS.filter(item => !nearbyTableItems.some(placed => placed === item));
   const tableAddChoice = tableAddOptions.some(item => item === tableChoice) ? tableChoice : tableAddOptions[0] ?? "";
   const selfSeated = onlinePlayers.some(player => player.userId === user.id && player.seated);
+  const nearbyAssignedDesk = selfSeated ? null : assignedDesks.find(t =>
+    Math.abs(t.x - coords.x) + Math.abs(t.y - coords.y) === 1) ?? null;
   const nearbySeat = selfSeated ? null : tiles.find(t =>
     isSeat(t) && Math.abs(t.x - coords.x) + Math.abs(t.y - coords.y) === 1 &&
     !onlinePlayers.some(player => player.seated && player.x === t.x && player.y === t.y)) ?? null;
-  const showTablePrompt = Boolean(nearbyTable) && !tableOpen && !focusedDesk && !editMode && !arcadeOpen;
+  const showTablePrompt = Boolean(nearbyTable) && !assignedDeskUser(nearbyTable?.meta) && !tableOpen && !focusedDesk && !editMode && !arcadeOpen;
   const showSeatPrompt = Boolean(selfSeated || nearbySeat) && !focusedDesk && !editMode && !arcadeOpen;
+  const showDeskPrompt = Boolean(nearbyAssignedDesk) && !focusedDesk && !editMode && !arcadeOpen;
   const cameraTarget = focusedDesk ?? (tableOpen && !editMode ? nearbyTable : null);
   const cameraScale = focusedDesk ? 1.9 : 1.65;
 
@@ -703,13 +642,17 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
           const onPod = tilesRef.current.some(
             (t) => t.x === targetX && t.y === targetY && t.type === "FOCUS"
           );
+          const seatTile = p.seated
+            ? tilesRef.current.find(t => t.x === targetX && t.y === targetY && isSeat(t))
+            : undefined;
           drawAvatar(
             ctx,
             p,
             nextVis.x,
             nextVis.y,
             isSelf,
-            onPod || (isSelf && focusActiveRef.current)
+            onPod || (isSelf && focusActiveRef.current),
+            seatTile ? seatAvatarFrame(seatTile, TILE_SIZE) : undefined,
           );
 
           const bubble = bubblesRef.current.get(p.userId);
@@ -776,18 +719,24 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
     });
   }
 
-  function sitAtSeat(event: MouseEvent<HTMLCanvasElement>) {
-    if (editMode || arcadeOpenRef.current || deskOpenRef.current || !stompRef.current?.connected) return;
+  function handleCanvasClick(event: MouseEvent<HTMLCanvasElement>) {
+    if (editMode || arcadeOpenRef.current || deskOpenRef.current) return;
     const canvas = event.currentTarget;
     const rect = canvas.getBoundingClientRect();
     const x = Math.floor((event.clientX - rect.left) * canvas.width / rect.width / TILE_SIZE);
     const y = Math.floor((event.clientY - rect.top) * canvas.height / rect.height / TILE_SIZE);
+    const clickedDesk = assignedDesks.find(desk => desk.x === x && desk.y === y);
+    if (clickedDesk) {
+      openDesk(clickedDesk);
+      return;
+    }
+    if (!stompRef.current?.connected) return;
     if (Math.abs(x - coords.x) + Math.abs(y - coords.y) !== 1 || !tiles.some(t => t.x === x && t.y === y && isSeat(t))) return;
     stompRef.current.publish({ destination: `/app/room.${room.id}.seat`, body: JSON.stringify({ x, y, sit: true }) });
   }
 
-  function openDesk() {
-    const nearest = assignedDesks.reduce<TileItem | null>((best, desk) => {
+  function openDesk(target?: TileItem) {
+    const nearest = target ?? assignedDesks.reduce<TileItem | null>((best, desk) => {
       const distance = (tile: TileItem) => Math.hypot(tile.x - coords.x, tile.y - coords.y);
       return !best || distance(desk) < distance(best) ? desk : best;
     }, null);
@@ -995,7 +944,7 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
             </button>
           )}
           {!editMode && assignedDesks.length > 0 && (
-            <button type="button" className="secondary" onClick={openDesk}>Decorate Desk</button>
+            <button type="button" className="secondary" onClick={() => openDesk()}>Customize Desk</button>
           )}
           {!isGuest && (
             <button
@@ -1103,6 +1052,12 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
               </select>
             )}
 
+            {(selectedBrush === "FURNITURE" || selectedBrush === "DECOR") && (
+              <span className="room-editor-preview">
+                <SpritePreview item={brushMeta} size={38} />
+              </span>
+            )}
+
             {selectedBrush === "ARCADE" && (
               <select value={brushMeta} onChange={(e) => setBrushMeta(e.target.value)}>
                 <option value="REFLEX">REFLEX</option>
@@ -1156,7 +1111,7 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
           <div className="desk-camera">
           <canvas
             ref={canvasRef}
-            onClick={sitAtSeat}
+            onClick={handleCanvasClick}
             onMouseDown={(e) => {
               isPaintingRef.current = true;
               paintTileAtEvent(e);
@@ -1180,8 +1135,13 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
           />
           </div>
 
-          {(showTablePrompt || showSeatPrompt) && (
+          {(showTablePrompt || showSeatPrompt || showDeskPrompt) && (
             <div className="room-action-stack" aria-live="polite">
+              {showDeskPrompt && nearbyAssignedDesk && (
+                <button type="button" className="room-action-button" onClick={() => openDesk(nearbyAssignedDesk)}>
+                  <span>Customize desk</span>
+                </button>
+              )}
               {showTablePrompt && (
                 <button type="button" className="room-action-button" onClick={toggleTable}>
                   <span className="room-action-key">Q</span>
@@ -1214,6 +1174,7 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
                     ? <option value="">All items placed</option>
                     : tableAddOptions.map(item => <option key={item} value={item}>{item.replaceAll("_", " ")}</option>)}
                 </select>
+                {tableAddChoice && <SpritePreview item={tableAddChoice} size={34} />}
                 <button
                   type="button"
                   disabled={tableSaving || !tableAddChoice}
@@ -1244,11 +1205,11 @@ export function RoomCanvas({ token, room, user, onLeave }: Props) {
             </section>
           )}
 
-          {focusedDesk && <DeskCustomizer desk={focusedDesk} tiles={tiles} width={room.gridWidth}
-            height={room.gridHeight} items={DECOR_ITEMS} onClose={closeDesk} onApply={async tile => {
+          {focusedDesk && <DeskCustomizer desk={focusedDesk} onClose={closeDesk}
+            onApply={async (items, theme) => {
               if (!deskStillAssigned) throw new Error("This desk is no longer assigned to you.");
-              const updated = await apiRequest<RoomResponse>(`/rooms/${room.id}/tiles/personal`, {
-                method: "PUT", body: { tiles: [tile] }, token,
+              const updated = await apiRequest<RoomResponse>(`/rooms/${room.id}/desks/${focusedDesk.x}/${focusedDesk.y}`, {
+                method: "PUT", body: { items, nameplateTheme: theme }, token,
               });
               setTiles(parseLayout(updated.layoutJson));
             }} />}

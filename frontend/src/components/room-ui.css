@@ -9,3 +9,6 @@
 .room-table-items { display: flex; flex-wrap: wrap; gap: .35rem; }
 .room-table-items button { padding: .2rem .45rem; font-size: .72rem; }
 .room-table-panel .error { margin: 0; font-size: .75rem; }
+.sprite-preview { flex: 0 0 auto; background: #090b0e; border: 1px solid #3f3a34; border-radius: 5px; image-rendering: pixelated; }
+.room-editor-preview { display: flex; align-items: center; gap: .35rem; }
+.room-editor-preview .sprite-preview { box-shadow: inset 0 0 10px #f59e0b18; }

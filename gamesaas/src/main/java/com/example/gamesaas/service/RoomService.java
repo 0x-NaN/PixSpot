@@ -46,9 +46,10 @@ public class RoomService
     private static final int CODE_LENGTH=6;
     private static final SecureRandom RANDOM=new SecureRandom();
     private static final Set<String> ALLOWED_TILE_TYPES=Set.of("WALL", "DESK", "ARCADE", "FOCUS", "FURNITURE", "DECOR");
-    private static final Set<String> TABLE_ITEMS=Set.of("desk_lamp", "candle", "matcha_latte", "bonsai_pot");
-    private static final List<String> TABLE_ITEM_ORDER=List.of("desk_lamp", "candle", "matcha_latte", "bonsai_pot");
-    private static final Set<String> SEAT_PROPS=Set.of("office_chair", "sofa_2seat");
+    private static final Set<String> TABLE_ITEMS=Set.of("desk_lamp", "candle", "matcha_latte", "bonsai_pot", "retro_handheld");
+    private static final List<String> TABLE_ITEM_ORDER=List.of("desk_lamp", "candle", "matcha_latte", "bonsai_pot", "retro_handheld");
+    private static final Set<String> NAMEPLATE_THEMES=Set.of("none", "amber", "mint", "violet", "rose");
+    private static final Set<String> SEAT_PROPS=Set.of("office_chair", "sofa_2seat", "beanbag");
     public static final String DEMO_CODE="DEMO01";
     private static final String DEMO_LAYOUT=loadDemoLayout();
 
@@ -424,9 +425,8 @@ public class RoomService
         RoomMember member=roomMemberRepository.findByRoomAndUser(room, requester).orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not a member of this room"));
 
         List<TileDto> current=parseTilesFromJson(room.getLayoutJson());
-        String deskTag="desk:"+requester.getUsername();
         List<TileDto> myDesks=current.stream()
-                .filter(t->t!=null && t.meta()!=null && t.meta().trim().equalsIgnoreCase(deskTag))
+                .filter(t->t!=null && requester.getUsername().equalsIgnoreCase(assignedDeskUser(t.meta())))
                 .toList();
 
         boolean privileged=member.getRole()==RoomRole.OWNER || member.getRole()==RoomRole.MANAGER;
@@ -562,7 +562,7 @@ public class RoomService
             }
         }
         clean.sort(Comparator.comparingInt(TABLE_ITEM_ORDER::indexOf));
-        merged.put(key, new TileDto(x, y, "DESK", tableMeta(clean)));
+        merged.put(key, new TileDto(x, y, "DESK", withTableItems(table.meta(), clean)));
 
         List<TileDto> next=new ArrayList<>(merged.values());
         String json=serializeTiles(next);
@@ -572,6 +572,73 @@ public class RoomService
         messagingTemplate.convertAndSend("/topic/room."+roomId+".layout", new SocketDtos.LayoutEvent(json, requester.getUsername()));
 
         return toResponse(room, guest ? "GUEST" : member.getRole().name());
+    }
+
+    @Transactional
+    public RoomResponse updateDeskCustomization(Long roomId, int x, int y, List<String> requestedItems, String nameplateTheme, User requester)
+    {
+        rejectGuest(requester, "customize desks");
+        Room room=roomRepository.findById(roomId).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND, "Room not found"));
+        RoomMember member=roomMemberRepository.findByRoomAndUser(room, requester)
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.FORBIDDEN, "You are not a member of this room"));
+
+        List<TileDto> current=parseTilesFromJson(room.getLayoutJson());
+        TileDto desk=current.stream()
+                .filter(tile->tile!=null && tile.x()==x && tile.y()==y)
+                .findFirst()
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND, "No desk at ("+x+","+y+")"));
+        if (!"DESK".equalsIgnoreCase(desk.type()))
+        {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "That tile is not a desk");
+        }
+        String assigned=assignedDeskUser(desk.meta());
+        if (assigned==null || !assigned.equalsIgnoreCase(requester.getUsername()))
+        {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "This desk is not assigned to you");
+        }
+
+        List<String> clean=new ArrayList<>();
+        if (requestedItems!=null)
+        {
+            for (String raw:requestedItems)
+            {
+                String item=raw==null ? "" : raw.trim().toLowerCase(java.util.Locale.ROOT);
+                if (!TABLE_ITEMS.contains(item))
+                {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported desk accessory: "+raw);
+                }
+                if (!clean.contains(item))
+                {
+                    clean.add(item);
+                }
+            }
+        }
+        clean.sort(Comparator.comparingInt(TABLE_ITEM_ORDER::indexOf));
+
+        String theme=nameplateTheme==null ? "none" : nameplateTheme.trim().toLowerCase(java.util.Locale.ROOT);
+        if (!NAMEPLATE_THEMES.contains(theme))
+        {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported nameplate theme: "+nameplateTheme);
+        }
+
+        Map<String, TileDto> merged=new LinkedHashMap<>();
+        for (TileDto tile:current)
+        {
+            if (tile!=null)
+            {
+                merged.put(tile.x()+":"+tile.y(), tile);
+            }
+        }
+        merged.put(x+":"+y, new TileDto(x, y, "DESK", composeDeskMeta(desk.meta(), clean, theme)));
+
+        List<TileDto> next=new ArrayList<>(merged.values());
+        String json=serializeTiles(next);
+        room.setLayoutJson(json);
+        roomRepository.save(room);
+        blockedTilesCache.put(roomId, blockedFromTiles(next));
+        messagingTemplate.convertAndSend("/topic/room."+roomId+".layout", new SocketDtos.LayoutEvent(json, requester.getUsername()));
+
+        return toResponse(room, member.getRole());
     }
 
     private String serializeTiles(List<TileDto> tiles)
@@ -624,15 +691,78 @@ public class RoomService
         return tile.meta()==null ? "" : tile.meta().trim().toLowerCase(java.util.Locale.ROOT);
     }
 
+    private static List<String> metaSegments(String meta)
+    {
+        if (meta==null || meta.isBlank())
+        {
+            return List.of();
+        }
+        return java.util.Arrays.stream(meta.split("\\|"))
+                .map(String::trim)
+                .filter(segment->!segment.isEmpty())
+                .toList();
+    }
+
     private static boolean isTableMeta(String meta)
     {
-        String value=meta==null ? "" : meta.trim().toLowerCase(java.util.Locale.ROOT);
-        return "table".equals(value) || value.startsWith("table:");
+        return metaSegments(meta).stream()
+                .map(segment->segment.toLowerCase(java.util.Locale.ROOT))
+                .anyMatch(segment->"table".equals(segment) || segment.startsWith("table:"));
+    }
+
+    private static String assignedDeskUser(String meta)
+    {
+        for (String segment:metaSegments(meta))
+        {
+            if (segment.regionMatches(true, 0, "desk:", 0, 5))
+            {
+                String username=segment.substring(5).trim();
+                if (!username.isEmpty())
+                {
+                    return username;
+                }
+            }
+        }
+        return null;
     }
 
     private static String tableMeta(List<String> items)
     {
         return items.isEmpty() ? "table" : "table:"+String.join(",", items);
+    }
+
+    private static String withTableItems(String meta, List<String> items)
+    {
+        List<String> parts=new ArrayList<>();
+        for (String segment:metaSegments(meta))
+        {
+            String value=segment.toLowerCase(java.util.Locale.ROOT);
+            if (!("table".equals(value) || value.startsWith("table:")))
+            {
+                parts.add(segment);
+            }
+        }
+        parts.add(tableMeta(items));
+        return String.join("|", parts);
+    }
+
+    private static String composeDeskMeta(String meta, List<String> items, String theme)
+    {
+        List<String> parts=new ArrayList<>();
+        String assigned=assignedDeskUser(meta);
+        if (assigned!=null)
+        {
+            parts.add("desk:"+assigned);
+        }
+        if (!items.isEmpty())
+        {
+            parts.add(tableMeta(items));
+        }
+        if (theme!=null && !"none".equals(theme))
+        {
+            parts.add("plate:"+theme);
+        }
+        return String.join("|", parts);
     }
 
     public boolean isSeat(Room room, int x, int y)

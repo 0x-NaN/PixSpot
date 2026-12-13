@@ -17,7 +17,7 @@ The project is a full-stack portfolio build focused on the backend and real-time
 - **JWT auth + guest demo**: registered accounts, persistent rooms, and a one-click DB-less guest session for `DEMO01`.
 - **Room system**: `COZY` (24x16, up to 6) and `HALL` (32x22, up to 15) tiers, `OWNER` / `MANAGER` / `MEMBER` roles, invite codes, floor templates, and room cloning.
 - **Social systems**: proximity chat, `/w` whispers, friends, goodie gifting with `user_inventory`, personal desk zones, Focus Shield, and `OfficeBot`.
-- **Room interactions**: `E` seating on chairs/sofas, `Q` hub-table editor with camera dolly, tabletop items, and browser-local day/night windows.
+- **Room interactions**: `E` seating on chairs/sofas/beanbags, `Q` hub-table editor with camera dolly, tabletop items, assigned-desk customization with colored nameplates, and browser-local day/night windows.
 - **Arcade**: `REFLEX`, `SNAKE`, and `TYPER` with room leaderboards.
 - **Ops telemetry**: socket counts, active players/rooms, dropped frames, JVM heap, Hikari pool, and Redis stats behind `X-Ops-Key`.
 - **Low-latency local benchmark**: 20 concurrent sockets, 770 move samples, **31.7 ms p95** broadcast latency.

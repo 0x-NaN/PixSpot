@@ -1,76 +1,79 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { TileItem } from "../types";
+import { DESK_ACCESSORY_ITEMS, NAMEPLATE_THEMES, itemLabel } from "../room-items";
+import { composeDeskMeta, nameplateTheme, tableItems } from "../room-tables";
+import { drawDeskNameplate, drawRoomTexture } from "../room-textures";
+import { SpritePreview } from "./SpritePreview";
 import "./desk-customizer.css";
 
-const directions: Record<string, [number, number]> = {
-  w: [0, -1], arrowup: [0, -1], s: [0, 1], arrowdown: [0, 1],
-  a: [-1, 0], arrowleft: [-1, 0], d: [1, 0], arrowright: [1, 0],
-};
+function DeskPreview({ desk, items, theme }: { desk: TileItem; items: string[]; theme: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const tileSize = 32;
+  const pixelSize = 80;
 
-function label(value: string) {
-  return value.replaceAll("_", " ");
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
+    const start = performance.now();
+    let frame = 0;
+
+    const render = (now: number) => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const tile: TileItem = {
+        x: 1,
+        y: 1,
+        type: "DESK",
+        meta: composeDeskMeta(desk.meta, items, theme),
+      };
+      drawRoomTexture(ctx, tile, tileSize, now - start);
+      drawDeskNameplate(ctx, tile, tileSize);
+      frame = requestAnimationFrame(render);
+    };
+
+    frame = requestAnimationFrame(render);
+    return () => cancelAnimationFrame(frame);
+  }, [desk.meta, items, theme]);
+
+  return <canvas ref={canvasRef} width={pixelSize} height={pixelSize} className="desk-preview-canvas" />;
 }
 
-export function DeskCustomizer({ desk, tiles, width, height, items, onApply, onClose }: {
+export function DeskCustomizer({ desk, onApply, onClose }: {
   desk: TileItem;
-  tiles: TileItem[];
-  width: number;
-  height: number;
-  items: string[];
-  onApply: (tile: Omit<TileItem, "type"> & { type: "DECOR" | "ERASE" }) => Promise<void>;
+  onApply: (items: string[], theme: string) => Promise<void>;
   onClose: () => void;
 }) {
   const title = useId();
+  const themeId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const cells = Array.from({ length: 9 }, (_, i) => {
-    const x = desk.x + i % 3 - 1;
-    const y = desk.y + Math.floor(i / 3) - 1;
-    const tile = tiles.find(t => t.x === x && t.y === y);
-    const available = x >= 0 && y >= 0 && x < width && y < height && (!tile || tile.type === "DECOR");
-    return { x, y, tile, available };
-  });
-  const [cursor, setCursor] = useState(() => [7, 3, 5, 1, 6, 8, 0, 2].find(i => cells[i].available) ?? 4);
-  const [item, setItem] = useState(items[0]);
+  const [items, setItems] = useState<string[]>(() => tableItems(desk));
+  const [theme, setTheme] = useState<string>(() => nameplateTheme(desk.meta));
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const cell = cells[cursor];
 
   useEffect(() => {
     const dialog = dialogRef.current;
     dialog?.showModal();
-    dialog?.querySelector<HTMLButtonElement>('[data-cell][tabindex="0"]')?.focus();
     return () => dialog?.close();
   }, []);
 
-  function move(event: KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "Enter") {
-      event.preventDefault();
-      if (!event.repeat) void apply();
-      return;
-    }
-    const direction = directions[event.key.toLowerCase()];
-    if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
-    event.preventDefault();
-    const x = cursor % 3 + direction[0];
-    const y = Math.floor(cursor / 3) + direction[1];
-    if (!saving && x >= 0 && x < 3 && y >= 0 && y < 3) {
-      const index = y * 3 + x;
-      setCursor(index);
-      event.currentTarget.querySelector<HTMLButtonElement>(`[data-cell="${index}"]`)?.focus();
-    }
+  function toggle(item: string) {
+    setItems(current => current.includes(item)
+      ? current.filter(entry => entry !== item)
+      : [...current, item]);
   }
 
-  async function apply(erase = false) {
-    if (saving || !cell.available) return;
+  async function save() {
+    if (saving) return;
     setSaving(true);
-    setError("");
     setMessage("");
+    setError("");
     try {
-      await onApply({ x: cell.x, y: cell.y, type: erase ? "ERASE" : "DECOR", ...(erase ? {} : { meta: item }) });
-      setMessage(erase ? "Tile cleared." : `Placed ${label(item)}.`);
+      await onApply(items, theme);
+      setMessage("Desk updated for everyone in the room.");
     } catch (failure) {
-      setError(failure instanceof Error ? failure.message : "Could not update this tile.");
+      setError(failure instanceof Error ? failure.message : "Could not update your desk.");
     } finally {
       setSaving(false);
     }
@@ -80,28 +83,48 @@ export function DeskCustomizer({ desk, tiles, width, height, items, onApply, onC
     <dialog ref={dialogRef} className="desk-customizer" aria-labelledby={title}
       onCancel={event => { event.preventDefault(); if (!saving) onClose(); }}>
       <header className="row desk-customizer-header">
-        <h2 id={title}>Your cubicle</h2>
-        <button type="button" className="secondary" disabled={saving} onClick={onClose}>Done</button>
+        <div>
+          <h2 id={title}>Customize desk</h2>
+          <p className="muted">Pick accessories and a nameplate. Changes broadcast instantly.</p>
+        </div>
+        <button type="button" className="secondary" disabled={saving} onClick={onClose}>Close</button>
       </header>
-      <p className="muted">Click a tile or use WASD or the arrow keys. Press Enter on the tile to place your selected item.</p>
-      <div className="desk-closeup" role="group" aria-label="Tiles around your desk" onKeyDown={move}>
-        {cells.map(({ x, y, tile, available }, i) => {
-          const text = i === 4 ? "Your desk" : tile ? label(tile.meta ?? tile.type.toLowerCase()) : available ? "Empty" : "Outside room";
-          return <button type="button" key={`${x}:${y}`} data-cell={i} tabIndex={i === cursor ? 0 : -1}
-            className={i === 4 ? "desk-center-cell" : "secondary"}
-            aria-pressed={i === cursor} aria-label={`${text}, tile ${x}, ${y}${available ? "" : ", cannot decorate"}`}
-            onClick={() => setCursor(i)}>{text}</button>;
-        })}
+
+      <div className="desk-preview">
+        <DeskPreview desk={desk} items={items} theme={theme} />
       </div>
-      <div className="row">
-        <label htmlFor={`${title}-item`}>Decor</label>
-        <select id={`${title}-item`} value={item} disabled={saving} onChange={event => setItem(event.target.value)}>
-          {items.map(key => <option key={key} value={key}>{label(key)}</option>)}
+
+      <div className="desk-accessory-grid" role="group" aria-label="Desk accessories">
+        {DESK_ACCESSORY_ITEMS.map(item => (
+          <button
+            key={item}
+            type="button"
+            className="desk-accessory"
+            aria-pressed={items.includes(item)}
+            disabled={saving}
+            onClick={() => toggle(item)}
+          >
+            <SpritePreview item={item} size={34} />
+            <span>{itemLabel(item)}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="row desk-nameplate-row">
+        <label htmlFor={themeId}>Nameplate</label>
+        <select id={themeId} value={theme} disabled={saving} onChange={event => setTheme(event.target.value)}>
+          {NAMEPLATE_THEMES.map(entry => (
+            <option key={entry} value={entry}>{entry === "none" ? "No nameplate" : itemLabel(entry)}</option>
+          ))}
         </select>
-        <button type="button" disabled={saving || !cell.available} onClick={() => void apply()}>{saving ? "Saving…" : "Place item"}</button>
-        <button type="button" className="secondary" disabled={saving || !cell.available || !cell.tile} onClick={() => void apply(true)}>Remove</button>
       </div>
-      {message && <p role="status">{message}</p>}
+
+      <div className="row desk-customizer-actions">
+        <button type="button" disabled={saving} onClick={() => void save()}>
+          {saving ? "Saving..." : "Save & Broadcast"}
+        </button>
+        {message && <span role="status">{message}</span>}
+      </div>
       {error && <p className="error" role="alert">{error}</p>}
     </dialog>
   );

@@ -46,6 +46,8 @@ public class RoomController
     public record TimeZoneRequest(@NotBlank @Size(max=80) String timeZone) {}
     public record LightSwitchRequest(@NotNull Boolean on) {}
     public record TableItemsRequest(@NotNull @Size(max=8) List<@NotBlank @Size(max=40) String> items) {}
+    public record DeskCustomizationRequest(@NotNull @Size(max=8) List<@NotBlank @Size(max=40) String> items,
+                                           @Size(max=20) String nameplateTheme) {}
 
     @GetMapping("/{id}/lighting")
     public RoomLightingService.Lighting getLighting(@PathVariable Long id, @AuthenticationPrincipal User user)
@@ -129,6 +131,12 @@ public class RoomController
     public ResponseEntity<RoomResponse> updateTableItems(@PathVariable Long id, @PathVariable int x, @PathVariable int y, @Valid @RequestBody TableItemsRequest request, @AuthenticationPrincipal User user)
     {
         return ResponseEntity.ok(roomService.updateTableItems(id, x, y, request.items(), user));
+    }
+
+    @PutMapping("/{id}/desks/{x}/{y}")
+    public ResponseEntity<RoomResponse> updateDeskCustomization(@PathVariable Long id, @PathVariable int x, @PathVariable int y, @Valid @RequestBody DeskCustomizationRequest request, @AuthenticationPrincipal User user)
+    {
+        return ResponseEntity.ok(roomService.updateDeskCustomization(id, x, y, request.items(), request.nameplateTheme(), user));
     }
 
     @DeleteMapping("/{id}/members/me")
