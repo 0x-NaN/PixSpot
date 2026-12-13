@@ -1,17 +1,23 @@
-# PixSpot
+# PixSpot: Real-Time Multiplayer Virtual Office & Arcade Engine
 
-**Live App:** [pixspot.pages.dev](https://pixspot.pages.dev) *(hosted on free tiers; initial load typically takes 30–50s when the Render container wakes from sleep — click **Try Live Demo as Guest** for instant entry without registering)*
+[![Live Demo](https://img.shields.io/badge/Live_App-pixspot.pages.dev-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pixspot.pages.dev)
+![Frontend](https://img.shields.io/badge/Frontend-React_19_+_TS-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Backend](https://img.shields.io/badge/Backend-Spring_Boot_4.2-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Runtime](https://img.shields.io/badge/Runtime-Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Database](https://img.shields.io/badge/Database-Neon_PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Cache](https://img.shields.io/badge/Cache-Upstash_Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+![Benchmark](https://img.shields.io/badge/p95_Broadcast-31.7_ms-8A2BE2?style=for-the-badge)
 
-**PixSpot** (internally **GameSaaS V1**) is a multiplayer virtual-office SaaS: users create pixel-art rooms, invite teammates, walk around together, chat in proximity, customize desks and tables, and play arcade games in real time.
+**PixSpot** (internally **GameSaaS V1**) is a multiplayer virtual-office SaaS where teams create pixel-art rooms, invite collaborators, walk around together, chat in proximity, customize personal desks, and play in-room arcade games in real time.
 
-The project is a full-stack portfolio build focused on the backend and real-time systems behind the product: JWT auth, role-based room access, server-authoritative movement, Redis-backed presence, STOMP broadcast fan-out, rate limiting, telemetry, and graceful room teardown.
+Built as a backend-focused full-stack engineering showcase, the system centers on **JWT authentication**, **role-based room access**, **server-authoritative movement**, **Redis-backed live presence**, **STOMP fan-out**, **rate limiting**, **ops telemetry**, and **graceful room teardown**.
 
-## Status
+> **Live Deployment:** **[https://pixspot.pages.dev](https://pixspot.pages.dev)**  
+> *Hosted on free tiers (`Cloudflare Pages` + `Render` + `Neon` + `Upstash`). If the Render backend is waking from sleep, the initial request typically takes 30–50 seconds. Click **Try Live Demo as Guest** for instant one-click entry.*
 
-- Live in production at **[https://pixspot.pages.dev](https://pixspot.pages.dev)** (`Cloudflare Pages` + `Render` + `Neon PostgreSQL` + `Upstash Redis`).
-- 20-socket local multiplayer and security stress run passed (**31.7 ms p95** broadcast latency).
+---
 
-## Screenshots
+## 📸 Screenshots
 
 | Real-Time Proximity Chat & Movement | Multiplayer Seating & Role Controls |
 | :---: | :---: |
@@ -21,41 +27,44 @@ The project is a full-stack portfolio build focused on the backend and real-time
 | :---: | :---: |
 | ![Floor Builder and Sprite Previews](readme_pics/customization.jpg) | ![Arcade Cabinet and Leaderboard](readme_pics/arcade.jpg) |
 
-| Owner Controls & Custom Office |
+| Owner Controls & Custom Office Layout |
 | :---: |
 | ![Owner Controls and Custom Office](readme_pics/SingleSolo.jpg) |
 
-## Highlights
+---
 
-- **Multiplayer presence and movement** over STOMP/WebSocket with Redisson-backed room state.
-- **Server-authoritative collision**: single-cardinal steps, grid bounds, furniture/wall collision, and a 95 ms move guard.
-- **JWT auth + guest demo**: registered accounts, persistent rooms, and a one-click DB-less guest session for `DEMO01`.
-- **Room system**: `COZY` (24x16, up to 6) and `HALL` (32x22, up to 15) tiers, `OWNER` / `MANAGER` / `MEMBER` roles, invite codes, floor templates, and room cloning.
-- **Social systems**: proximity chat, `/w` whispers, friends, goodie gifting with `user_inventory`, personal desk zones, Focus Shield, and `OfficeBot`.
-- **Room interactions**: `E` seating on chairs/sofas/beds, `Q` hub-table editor with camera dolly, live sprite preview thumbnails in the floor builder, assigned-desk customization with colored nameplates, and browser-local day/night windows.
-- **Arcade**: `REFLEX`, `SNAKE` (`Byte Serpent`), and `TYPER` with live room leaderboards.
-- **Ops telemetry**: socket counts, active players/rooms, dropped frames, JVM heap, Hikari pool, and Redis stats behind `X-Ops-Key`.
-- **Low-latency local benchmark**: 20 concurrent sockets, 770 move samples, **31.7 ms p95** broadcast latency.
+## ✨ Key Features
 
-## Architecture
+- Real-time presence and movement: bidirectional STOMP over WebSockets (`WSS`) backed by Redisson room state snapshots.
+- Server-authoritative collision and guards: validates single-cardinal steps, grid bounds, cached furniture and wall collision masks, and a 95 ms per-user movement throttle.
+- JWT auth with zero-friction guest mode: registered accounts with persistent rooms, plus one-click ephemeral guest sessions for the public `DEMO01` office.
+- Tiered rooms and RBAC: `COZY` (`24×16`, up to 6 players) and `HALL` (`32×22`, up to 15 players) rooms with `OWNER`, `MANAGER`, and `MEMBER` permissions, 6-character invite codes, floor presets, and room cloning.
+- Proximity social and inventory: 5-tile spatial chat bubbles, `/w` private whispers, friend requests, item gifting via `user_inventory`, Focus Shield zones, and `OfficeBot`.
+- Interactive office customization: `[E]` seating on chairs, sofas, and beds; `[Q]` tabletop editor with camera dolly; live sprite preview thumbnails in the floor builder; and assigned personal desks with accessories and colored nameplates.
+- Built-in arcade cabinets: playable `REFLEX`, `SNAKE` (*Byte Serpent*), and `TYPER` mini-games with live room leaderboards stored in Redis.
+- Protected ops telemetry: real-time metrics for active sockets, players, rooms, dropped frames, JVM heap, HikariCP pool, and Redis latency, gated behind `X-Ops-Key`.
+
+---
+
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart LR
   subgraph Browser["Browser (Cloudflare Pages)"]
     UI["React 19 SPA<br/>Vite + TypeScript"]
-    Canvas["Canvas room renderer<br/>pixel-art textures"]
-    Stomp["STOMP client"]
+    Canvas["HTML5 Canvas Renderer<br/>Pixel-Art Sprites"]
+    Stomp["@stomp/stompjs Client"]
   end
 
   subgraph Backend["Spring Boot 4.2 / Java 21 (Render)"]
-    Api["REST API<br/>JWT + validation"]
-    Ws["WebSocket / STOMP<br/>room topics + user queues"]
-    Realtime["Presence + collision<br/>rate guards + snapshots"]
-    Ops["Telemetry<br/>sockets, drops, Redis, JVM"]
+    Api["REST Controllers<br/>JWT + Bean Validation"]
+    Ws["WebSocket / STOMP Broker<br/>Room Topics + User Queues"]
+    Realtime["Presence & Collision Engine<br/>Rate Guards + Snapshots"]
+    Ops["Ops Telemetry<br/>Sockets, Drops, Redis, JVM"]
   end
 
-  Db[("Neon PostgreSQL 16<br/>users, rooms, layouts, inventory")]
-  Redis[("Upstash Redis<br/>live players, arcade, presence")]
+  Db[("Neon PostgreSQL 16<br/>Users, Rooms, Layouts, Inventory")]
+  Redis[("Upstash Redis<br/>Live Coordinates, Presence, Arcade")]
 
   UI -->|HTTPS| Api
   Canvas --> Stomp
@@ -66,3 +75,145 @@ flowchart LR
   Ws --> Db
   Realtime --> Ops
   Api --> Ops
+```
+
+- **Hot move path (zero DB queries):** The client publishes a target tile over STOMP. The server validates room membership, rate limits, Manhattan step distance, and cached solid tiles, updates the player snapshot in Redis, and broadcasts the delta to `/topic/room.{roomId}` without hitting PostgreSQL.
+- **Graceful room teardown:** When an owner deletes a room over REST, the server broadcasts a `CLOSED` event, removes room and membership rows in Postgres, purges Redis player and arcade keys, and evicts the in-memory collision map.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technologies |
+| --- | --- |
+| **Frontend** | React 19, TypeScript, Vite 8, `@stomp/stompjs`, HTML5 Canvas 2D, `driver.js` |
+| **Backend** | Spring Boot 4.2, Java 21, Spring Security, Spring WebSocket/STOMP, Spring Data JPA |
+| **Data & State** | PostgreSQL 16 (Neon), Redis / Redisson (Upstash) |
+| **Auth & Security** | JJWT 0.12 (stateless JWTs and ephemeral guest claims), CORS origin allowlisting, HTML escaping |
+| **Infrastructure** | Cloudflare Pages (static edge), Render (Docker container), Docker Compose (local dev) |
+
+---
+
+## ⚡ Stress & Security Benchmark
+
+A local concurrency harness tested **20 simultaneous STOMP sessions** (12 registered users in a `HALL` room and 8 guest sessions) sending valid single-cardinal moves at a 120 ms cadence over 5 seconds:
+
+| Metric | Measured Result |
+| --- | --- |
+| Concurrent STOMP sessions | `20` |
+| `HALL` presence convergence | `12 / 12` |
+| Move latency samples | `770` |
+| Average broadcast latency | `21.8 ms` |
+| **p95 broadcast latency** | **`31.7 ms`** |
+| Max broadcast latency | `36.5 ms` |
+| Dropped over-rate move frames | `+10` (throttled) |
+| Dropped over-rate chat frames | `+5` (throttled) |
+| Multi-tile teleport attempt | Rejected |
+| Chat rate guard (`5 / 10s`) | Enforced (`3 of 8` allowed) |
+| Script / XSS chat payload | HTML-escaped before fan-out |
+| Owner room delete | `204 No Content` + `CLOSED` broadcast |
+
+*Note: Metrics reflect a localhost Docker loopback test harness rather than a production SLA. They validate end-to-end validation, Redis state updates, and STOMP fan-out under burst load.*
+
+---
+
+## 🔒 Security & Correctness
+
+- **Stateless JWT and ephemeral guests:** Registered users authenticate via signed JWTs. Guest tokens grant access strictly to `DEMO01` without writing to the database.
+- **Role-based room enforcement:** Floor editing, role promotions, and room deletion verify `OWNER` or `MANAGER` membership server-side.
+- **Anti-cheat movement and rate guards:** Clients cannot skip tiles, leave map boundaries, or walk through solid props. Move packets are capped at 1 per 95 ms, and chat messages at 5 per 10 seconds.
+- **XSS and secret hygiene:** Chat strings are HTML-escaped before broadcast, `/api/telemetry` returns `404` when `X-Ops-Key` is missing or invalid, and all production secrets are injected via environment variables.
+
+---
+
+## 🔌 API & Real-Time Surface
+
+| Domain | Endpoints & STOMP Destinations |
+| --- | --- |
+| **Authentication** | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/guest` |
+| **Rooms & Membership** | `POST /api/rooms`, `POST /api/rooms/join`, `GET /api/rooms/me`, `GET /api/rooms/{id}` |
+| **Room Administration** | `PATCH /api/rooms/{id}/members/{userId}/role`, `DELETE /api/rooms/{id}/members/me`, `DELETE /api/rooms/{id}` |
+| **Layouts & Desks** | `PUT /api/rooms/{id}/layout`, `PUT /api/rooms/{id}/tables/{x}/{y}` |
+| **Ops Telemetry** | `GET /api/telemetry` *(Header: `X-Ops-Key`)* |
+| **STOMP App Inbound** | `/app/room.{roomId}.join`, `.move`, `.seat`, `.chat`, `.whisper`, `.arcade.score` |
+| **STOMP Broadcast Topics** | `/topic/room.{roomId}`, `.chat`, `.arcade`, `.layout`, `.members` |
+| **STOMP User Queues** | `/user/queue/whispers`, `/user/queue/friends` |
+
+---
+
+## 📁 Repository Layout
+
+```text
+.
+├── readme_pics/              # Portfolio screenshots embedded in README
+│   ├── arcade.jpg
+│   ├── customization.jpg
+│   ├── hero-multiplayer.jpg
+│   ├── hero-multiplayer_2.jpg
+│   └── SingleSolo.jpg
+├── frontend/                 # React 19 SPA, Canvas renderer, sprite previews, arcade UI
+├── gamesaas/                 # Spring Boot 4.2 API, STOMP handlers, Redis services, Dockerfile
+├── assets/                   # Source texture archives and sprite preparation scripts
+├── db/schema.sql             # Production PostgreSQL schema definition
+├── docker-compose.yml        # Local PostgreSQL 16 + Redis 7 services
+├── render.yaml               # Render backend deployment spec
+├── DEPLOYMENT.md             # Production environment and schema checklist
+├── PROGRESS.md               # Build log, verification steps, and stress-test notes
+└── README.md
+```
+
+---
+
+## 🚀 Run Locally
+
+### 1. Start PostgreSQL and Redis
+
+```powershell
+docker compose up -d
+```
+
+### 2. Run the Spring Boot Backend
+
+```powershell
+$env:APP_OPS_KEY = "dev-ops-key"   # optional; enables /api/telemetry locally
+cd gamesaas
+.\mvnw.cmd spring-boot:run
+```
+
+The API listens on `http://localhost:8080` using local Postgres (`localhost:5433`), Redis (`localhost:6379`), and an ephemeral startup JWT secret when `APP_JWT_SECRET` is unset.
+
+### 3. Run the Vite Frontend
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` and click **Try Live Demo as Guest**, or register a new account.
+
+---
+
+## 🌐 Production Deployment
+
+Deployed across **Cloudflare Pages + Render + Neon + Upstash** (see [DEPLOYMENT.md](DEPLOYMENT.md) for environment setup):
+
+- **Cloudflare Pages:** Builds `frontend/` with `VITE_API_URL` and `VITE_WS_URL` compiled into the static bundle at `https://pixspot.pages.dev`.
+- **Render:** Runs the multi-stage Maven/JRE container from `gamesaas/Dockerfile` under `SPRING_PROFILES_ACTIVE=prod`.
+- **Neon PostgreSQL:** Stores users, rooms, tile layouts, and inventory with `spring.jpa.hibernate.ddl-auto=validate`.
+- **Upstash Redis:** Manages live room presence, player coordinates, and arcade high scores over TLS (`rediss://`).
+
+---
+
+## 🎨 Texture Pack Credits
+
+Pixel-art environment and furniture sprites are adapted from six itch.io asset packs. All credit belongs to their respective creators. Standalone assets from this repository may not be extracted or redistributed.
+
+| Pack | Creator | Link | License Notes |
+| --- | --- | --- | --- |
+| Cozy Interior - 165+ Pixel Art Furniture Assets | Sleepless Poetry | [itch.io](https://sleepless-poetry.itch.io/cozy-interior-165-pixel-art-furniture-assets) | Commercial and non-commercial use; no resale or redistribution. |
+| Cozy Interior - Demo Assets | Sleepless Poetry | [itch.io](https://sleepless-poetry.itch.io/cozy-interior-165-pixel-art-furniture-assets) | Demo archive from the same pack. |
+| Office Pixel Art - Free v1.0 | Imersa Studios | [itch.io](https://imersastudios.itch.io/office-pixel-art) | Credit: *"Office Pixel Art by Imersa Studios"*. No resale, AI training, or NFT use. |
+| Modern Office Tileset 16x16 - Free Sample | Rubber Studio | [itch.io](https://rubberstudio.itch.io/modern-office-tileset-16x16) | Commercial and non-commercial use; no resale or redistribution. |
+| Modern Interior Tileset - Apartment Pack | SOMETHING | [itch.io](https://a-something.itch.io/dev-essentials-modern-interiors) | Free pack; refer to pack page for current terms. |
+| Interior - Cozy Cottage Tileset (Free Sample) | antarcticbees | [itch.io](https://antarcticbees.itch.io/interiors-cozy-cottage-tileset) | Credit requested; no resale or redistribution. |
