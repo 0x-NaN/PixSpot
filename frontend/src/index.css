@@ -1,0 +1,260 @@
+:root {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #0c0e11;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #e4e4e7;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.card {
+  background: rgba(19, 22, 27, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+input,
+select {
+  background: #090b0e;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f4f5;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-family: inherit;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  transition: border-color 0.15s ease;
+}
+
+input {
+  flex: 1;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #d97706;
+}
+
+button {
+  background: #d97706;
+  color: #0c0e11;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+  background: #ea580c;
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: rgba(28, 32, 40, 0.9);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+button.secondary:hover:not(:disabled) {
+  background: rgba(39, 44, 54, 0.95);
+}
+
+button.live-btn {
+  background: #10b981;
+  color: #052e16;
+}
+
+button.live-btn:hover:not(:disabled) {
+  background: #059669;
+  color: #ecfdf5;
+}
+
+.tier-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.tier-btn {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-radius: 6px;
+  background: #0b0d11;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #a1a1aa;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.tier-btn:hover:not(:disabled) {
+  background: #13161b;
+}
+
+.tier-btn.active {
+  background: rgba(217, 119, 6, 0.15);
+  border-color: #d97706;
+  color: #f4f4f5;
+  box-shadow: inset 0 1px 0 rgba(217, 119, 6, 0.25);
+}
+
+.hud-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 0.65rem;
+  background: #0b0d11;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem;
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hud-stat-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #71717a;
+}
+
+.hud-stat-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #f59e0b;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.error {
+  color: #f87171;
+  font-size: 0.85rem;
+}
+
+.muted {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+canvas {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: #0a0c10;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Sharp architectural theme for driver.js guided tour */
+.driver-popover.gamesaas-tour {
+  background: #13161b;
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+}
+
+.driver-popover.gamesaas-tour .driver-popover-title {
+  color: #f4f4f5;
+  font-weight: 700;
+}
+
+.driver-popover.gamesaas-tour .driver-popover-description {
+  color: #a1a1aa;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.driver-popover.gamesaas-tour .driver-popover-progress-text {
+  color: #f59e0b;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.driver-popover.gamesaas-tour .driver-popover-prev-btn,
+.driver-popover.gamesaas-tour .driver-popover-next-btn,
+.driver-popover.gamesaas-tour .driver-popover-close-btn {
+  text-shadow: none;
+}
+
+.driver-popover.gamesaas-tour .driver-popover-next-btn {
+  background: #d97706;
+  color: #0c0e11;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+}
+
+.driver-popover.gamesaas-tour .driver-popover-prev-btn {
+  background: #1c2028;
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+}

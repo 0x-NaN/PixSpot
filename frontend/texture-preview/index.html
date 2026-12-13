@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Texture Room · GameSaaS</title>
+  <link rel="stylesheet" href="./preview.css">
+</head>
+<body>
+  <main>
+    <header><a href="/">← GameSaaS</a><h1>Texture Room</h1><p>Compare the six sprite packs and try furniture at room scale.</p></header>
+    <section class="workbench" aria-labelledby="room-heading">
+      <div class="room-panel">
+        <h2 id="room-heading">Sample office</h2>
+        <div id="room" class="room">
+          <div id="wall" class="wall"></div>
+          <img id="avatar" class="avatar" src="/avatars/blue-none.webp" alt="">
+          <div class="workstation">
+            <button id="desk" class="prop desk" type="button" aria-pressed="false"><img alt=""><span>Use desk</span></button>
+            <div class="tabletop" aria-label="Tabletop props">
+              <div class="tabletop-slot" id="desk-left" hidden><img alt=""></div>
+              <div class="tabletop-slot" id="desk-center" hidden><img alt=""></div>
+              <div class="tabletop-slot" id="desk-right" hidden><img alt=""></div>
+            </div>
+          </div>
+          <button id="chair" class="prop chair" type="button" aria-pressed="false"><img alt=""><span>Sit down</span></button>
+          <img id="prop" class="sample-prop" alt="" hidden>
+        </div>
+        <p id="activity" role="status">Select the chair to sit, or the desk to start working.</p>
+        <div><button id="open-desk" type="button" disabled>Customize desk</button></div>
+        <div class="avatar-controls">
+          <label for="avatar-color">Outfit</label>
+          <select id="avatar-color"><option>Blue</option><option>Mint</option><option>Rose</option><option>Amber</option><option>Violet</option></select>
+          <label for="avatar-accessory">Accessory</label>
+          <select id="avatar-accessory"><option>None</option><option>Glasses</option><option>Headphones</option></select>
+        </div>
+      </div>
+      <div class="inspector">
+        <h2>Selected asset</h2>
+        <div class="asset-preview"><img id="selected-image" alt=""></div>
+        <strong id="selected-name">Loading catalog…</strong>
+        <p id="selected-details" class="detail"></p>
+        <label for="slot">Place in room as</label>
+        <div class="controls"><select id="slot"><option value="floor">Floor</option><option value="wall">Wall</option><option value="desk">Desk</option><option value="chair">Chair</option><option value="prop">Display prop</option><optgroup label="On the desk"><option value="desk-left">Tabletop left</option><option value="desk-center">Tabletop center</option><option value="desk-right">Tabletop right</option></optgroup></select><button id="apply" type="button" disabled>Apply</button></div>
+        <button id="clear-slot" class="secondary" type="button" hidden>Remove tabletop prop</button>
+        <button id="reset" class="secondary" type="button" disabled>Reset room</button>
+      </div>
+    </section>
+    <dialog id="desk-dialog" aria-labelledby="desk-dialog-title">
+      <div class="desk-dialog-heading"><h2 id="desk-dialog-title">On your desk</h2><form method="dialog"><button>Done</button></form></div>
+      <p>Pick a slot with the mouse, A/D, or the arrow keys. Press Enter to place the selected asset.</p>
+      <div class="desk-dialog-slots" role="group" aria-label="Tabletop slots">
+        <button type="button" data-slot="desk-left"><img alt="" hidden><span>Left</span></button>
+        <button type="button" data-slot="desk-center"><img alt="" hidden><span>Center</span></button>
+        <button type="button" data-slot="desk-right"><img alt="" hidden><span>Right</span></button>
+      </div>
+      <p id="desk-selected"></p>
+      <div class="controls"><button id="desk-place" type="button">Place selected asset</button><button id="desk-remove" type="button">Remove</button></div>
+      <p id="desk-status" role="status"></p>
+    </dialog>
+    <section aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Asset catalog</h2>
+      <div class="filters">
+        <label>Search<input id="search" type="search" placeholder="e.g. chair or oak"></label>
+        <label>Pack<select id="pack"><option value="">All packs</option></select></label>
+        <label>Category<select id="category"><option value="">All categories</option></select></label>
+      </div>
+      <p id="count" class="detail" role="status"></p>
+      <div id="catalog" class="catalog" aria-label="Sprite images"></div>
+    </section>
+    <footer>Office Pixel Art by <a href="https://imersastudios.itch.io/office-pixel-art">Imersa Studios</a> · Modern Office Tileset by Rubber Studio</footer>
+  </main>
+  <script type="module" src="./preview.js"></script>
+</body>
+</html>

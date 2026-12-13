@@ -1,0 +1,11 @@
+
+.room-action-stack { position: absolute; right: .75rem; top: 50%; z-index: 7; transform: translateY(-50%); display: grid; gap: .45rem; }
+.room-action-button { display: flex; align-items: center; gap: .55rem; min-width: 9rem; padding: .5rem .65rem; text-align: left; box-shadow: 0 10px 24px #0007; }
+.room-action-key { display: grid; place-items: center; width: 1.65rem; height: 1.65rem; border: 1px solid #f0a64d; border-radius: 4px; background: #3a2a17; color: #ffd08a; font-family: "JetBrains Mono", monospace; font-size: .78rem; }
+.room-table-panel { position: absolute; right: .75rem; bottom: .75rem; z-index: 6; width: min(290px, calc(100% - 1.5rem)); display: grid; gap: .5rem; padding: .7rem; background: #14171ddd; border: 1px solid #67606a; border-radius: 7px; box-shadow: 0 12px 28px #0008; backdrop-filter: blur(6px); }
+.room-table-header { align-items: center; justify-content: space-between; }
+.room-table-panel .row { flex-wrap: wrap; }
+.room-table-panel select { min-width: 0; flex: 1 1 120px; }
+.room-table-items { display: flex; flex-wrap: wrap; gap: .35rem; }
+.room-table-items button { padding: .2rem .45rem; font-size: .72rem; }
+.room-table-panel .error { margin: 0; font-size: .75rem; }

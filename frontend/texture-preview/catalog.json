@@ -1,0 +1,2621 @@
+[
+  {
+    "path": "optimized/d43f93643ac27a97005d.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bathroom assets/bath tube.png",
+    "label": "bath tube",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/544cbcb98a3527661cdb.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bathroom assets/decorative duck.png",
+    "label": "decorative duck",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ff7cb521b9661d06eaa3.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bathroom assets/mirrior.png",
+    "label": "mirrior",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c573db527ff9d9a9e8da.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bathroom assets/toilet paper.png",
+    "label": "toilet paper",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/18163e55ffee1a3c7795.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bathroom assets/toilet sit.png",
+    "label": "toilet sit",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/70d0bded20dff935ae80.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bathroom assets/washing machine.png",
+    "label": "washing machine",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/1a699480de36bd72e4f0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/bed1.png",
+    "label": "bed1",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/0e1ed72492b90db50a11.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/bed2.png",
+    "label": "bed2",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/0b0520ce95ff3853bb41.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/bed3.png",
+    "label": "bed3",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/99ab173170e87fa8cbf6.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/bed4.png",
+    "label": "bed4",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/e4c8de54a511ac2bb420.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/books.png",
+    "label": "books",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/6aa29e7779acaf5f4fde.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/books2.png",
+    "label": "books2",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b8bfec31669121fe7e64.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/books3.png",
+    "label": "books3",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5da75f50a7083e0302b4.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/bookshelf.png",
+    "label": "bookshelf",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/641b476b67c10de92f3a.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/calender.png",
+    "label": "calender",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/58270086ae961ea43ffe.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/desk1.png",
+    "label": "desk1",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/7df440051920a61f5fa0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/desk2.png",
+    "label": "desk2",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/e76e8102e6ac556f49b2.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/drawer1.png",
+    "label": "drawer1",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/4fab9fb965f2766f96c0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/drawer2.png",
+    "label": "drawer2",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f04f27a99240d64563d5.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/lamp2.png",
+    "label": "lamp2",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9f1812d91fdd0d58acd1.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/wall shelf.png",
+    "label": "wall shelf",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/133facead28805e74255.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/wardrobe.png",
+    "label": "wardrobe",
+    "pack": "cozy-demo",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b6deaff2820fa16381fd.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/wardrobe2.png",
+    "label": "wardrobe2",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/10a1f7398b78def0f33e.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets demo/bedroom assets/wardrobe3.png",
+    "label": "wardrobe3",
+    "pack": "cozy-demo",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/df8402c4bbb5f3335678.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bathroom assets/bath tube.png",
+    "label": "bath tube",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9ae646c417853ad79e9c.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bathroom assets/decorative duck.png",
+    "label": "decorative duck",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/6090313d7c3fc85db831.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bathroom assets/mirrior.png",
+    "label": "mirrior",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/457893bfc2b23d845dd8.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bathroom assets/toilet paper.png",
+    "label": "toilet paper",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ec637685208a0545142b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bathroom assets/toilet sit.png",
+    "label": "toilet sit",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/74ac381fae4adde53fd5.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bathroom assets/washing machine.png",
+    "label": "washing machine",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/deb07fec30ff5217ddc5.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/bed1.png",
+    "label": "bed1",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5888096d26a03a316e15.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/bed2.png",
+    "label": "bed2",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b70b7726e7e422fff402.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/bed3.png",
+    "label": "bed3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/009a6ef85d29ab16d6f2.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/bed4.png",
+    "label": "bed4",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c6f9ebe3c2764adf6f39.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/books.png",
+    "label": "books",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/13d56593e3c7ddd0e998.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/books2.png",
+    "label": "books2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/e988ec0163328fc45185.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/books3.png",
+    "label": "books3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/2a9b9a7b568c05e3d81a.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/bookshelf.png",
+    "label": "bookshelf",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f2782aa0095364810a12.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/calender.png",
+    "label": "calender",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/7f746b7e17d4ff84cb9f.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/desk1.png",
+    "label": "desk1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/f501ec4e1993687f6c8a.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/desk2.png",
+    "label": "desk2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/ca54e6f40e13f00043e0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/drawer1.png",
+    "label": "drawer1",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ad66e8113dae04f24a4d.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/drawer2.png",
+    "label": "drawer2",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/0bf7bd41358c0c98d08f.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/lamp2.png",
+    "label": "lamp2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/4c07e8d5367718bd4b59.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/wall shelf.png",
+    "label": "wall shelf",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/f0da62cfbddd88039623.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/wardrobe.png",
+    "label": "wardrobe",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/590195fb11daa53c5124.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/wardrobe2.png",
+    "label": "wardrobe2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/15f648a418dadcb6bcb1.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/bedroom assets/wardrobe3.png",
+    "label": "wardrobe3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/8b38c51a16b706530495.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/apple.png",
+    "label": "apple",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/6b66efbaed1d6306aa01.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/cabbage seed.png",
+    "label": "cabbage seed",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f9ff397f91b5c71ae4d9.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/cabbage.png",
+    "label": "cabbage",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/01b998fb1617538929ad.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/cabbage1.png",
+    "label": "cabbage1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/2c0715ffebf7df650003.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/cabbage2.png",
+    "label": "cabbage2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/421f3cebee62b8b92085.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/cabbage3.png",
+    "label": "cabbage3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/8ecbd87adba815cd0018.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/carrot seed.png",
+    "label": "carrot seed",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/8dfbcff569d4a635239c.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/carrot.png",
+    "label": "carrot",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/d6e3f96ebcaf81b2da8b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/carrot1.png",
+    "label": "carrot1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b68480a8cf1ec2982012.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/carrot2.png",
+    "label": "carrot2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ab15a0df96bdbda74171.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/carrot3.png",
+    "label": "carrot3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/cc37dbfb45d46fd5c2f5.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/garden bed .png",
+    "label": "garden bed ",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/e344bc0babd74510d62f.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/lettuce seeds.png",
+    "label": "lettuce seeds",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5884e6a796a2f0997778.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/lettuce.png",
+    "label": "lettuce",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9fd7e9fcd925a93cafa3.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/lettuce1.png",
+    "label": "lettuce1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ba693a53ec63005c6435.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/lettuce2.png",
+    "label": "lettuce2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f95f306c8bfb7b7b43aa.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/lettuce3.png",
+    "label": "lettuce3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/d7b141df4db5842921a9.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/lettuce4.png",
+    "label": "lettuce4",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/1f893e21ac65e38abbc9.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/potato seed.png",
+    "label": "potato seed",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/97447f11933cace75a15.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/potato.png",
+    "label": "potato",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/960f8495e1bb613f223d.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/potato1.png",
+    "label": "potato1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/010081b5d13f4b0441e6.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/potato2.png",
+    "label": "potato2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ee809cb10fbc308e922a.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/potato3.png",
+    "label": "potato3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/95c69a67f6e8a9fcf3ae.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/potato4.png",
+    "label": "potato4",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/e6f8a6d33695bfcafb93.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/pumpkin seeds.png",
+    "label": "pumpkin seeds",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a8b544ad52da3ecb21c9.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/pumpkin.png",
+    "label": "pumpkin",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/386be328f442e24406a0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/pumpkin1.png",
+    "label": "pumpkin1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f7f2d4a5f03229b846fe.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/pumpkin2.png",
+    "label": "pumpkin2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/902e98c3576d666420d3.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/pumpkin3.png",
+    "label": "pumpkin3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9a92b9dd99bbf844d840.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/pumpkin4.png",
+    "label": "pumpkin4",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/899260645b135432014b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/reddish seeds.png",
+    "label": "reddish seeds",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a57d9cdd4b3932302b00.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/reddish.png",
+    "label": "reddish",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ea2277164974b8697cd6.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/reddish1.png",
+    "label": "reddish1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/2b6b03f1cfaa8bf60f55.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/reddish2.png",
+    "label": "reddish2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/402d65fd315e1a6025b2.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/reddish3.png",
+    "label": "reddish3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/bdef5ac116cc90803579.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/Garden assets/small garden bed .png",
+    "label": "small garden bed ",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/d9177130c9137a96a607.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/above stove.png",
+    "label": "above stove",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9e07faf4f9f375d54e38.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/bin.png",
+    "label": "bin",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c7f62b556dd37e9c6345.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/blender.png",
+    "label": "blender",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9a62c2a261051f66e9d6.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/chair back.png",
+    "label": "chair back",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/7e544df1851013aa95f7.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/chair front.png",
+    "label": "chair front",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/e99b0d85ac23c56cbbbe.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/chair left.png",
+    "label": "chair left",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/07030e4b5853ff07e060.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/chair right.png",
+    "label": "chair right",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/97bd901f05ae29258cbf.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/coffee maker.png",
+    "label": "coffee maker",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/089e09e7eb6e984198f1.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/counter.png",
+    "label": "counter",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/051d0a8e9161356868ae.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/empty cup.png",
+    "label": "empty cup",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/d8192fcdf78f0a846432.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/empty pot.png",
+    "label": "empty pot",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f8c239e01bd0adebbaf9.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/empty pot2.png",
+    "label": "empty pot2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b9249156756e31713a56.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/fridge1.png",
+    "label": "fridge1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/826ad01c823334433cba.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/fridge2.png",
+    "label": "fridge2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/04caf7debd8d0a8e88f7.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/fridge3.png",
+    "label": "fridge3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9cc272076404e2843778.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/fridge4.png",
+    "label": "fridge4",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ae0728e2b777b0a2de63.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/fridge5.png",
+    "label": "fridge5",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b881ed1b471e31b4244b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter1.png",
+    "label": "kitchen counter1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3f671c43a7deae6f715a.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter10.png",
+    "label": "kitchen counter10",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/0acd6872e6623d704044.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter11.png",
+    "label": "kitchen counter11",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/084bcd7692110f88171a.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter12.png",
+    "label": "kitchen counter12",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/6ecb878ed2908cf91334.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter13.png",
+    "label": "kitchen counter13",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c928afd405b451ce8e35.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter14.png",
+    "label": "kitchen counter14",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3a8de6e03726b4c42eeb.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter15.png",
+    "label": "kitchen counter15",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/e7da086fff40aebaa775.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter16.png",
+    "label": "kitchen counter16",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/d0561200630862e162f0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter17.png",
+    "label": "kitchen counter17",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/85ddc4c1221836075696.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter18.png",
+    "label": "kitchen counter18",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3af0dbb11b242ca2e8cc.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter19.png",
+    "label": "kitchen counter19",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/dcc38c29187d806f92cc.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter2.png",
+    "label": "kitchen counter2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/d2df38732af4906744f1.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter20.png",
+    "label": "kitchen counter20",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a047c6a65b0870d24a63.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter21.png",
+    "label": "kitchen counter21",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/922ecc2ea55c8e453737.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter22.png",
+    "label": "kitchen counter22",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/4d8752f078bcd00b0fc1.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter23.png",
+    "label": "kitchen counter23",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/bf2401e1a5da7e5b6989.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter24.png",
+    "label": "kitchen counter24",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ca1288df275bc068907b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter25.png",
+    "label": "kitchen counter25",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a62df7b4673c0275caad.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter26.png",
+    "label": "kitchen counter26",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/0ab0ef02c06b28edc559.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter3.png",
+    "label": "kitchen counter3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/90edbbad49fbc85323bd.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter4.png",
+    "label": "kitchen counter4",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c0164cd1dfc0b8f1ae52.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter5.png",
+    "label": "kitchen counter5",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f1d436399bf27c79dae3.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter6.png",
+    "label": "kitchen counter6",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/558db4ad49ad9067954b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter7.png",
+    "label": "kitchen counter7",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/0cb633e32857efd4fbf3.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter8.png",
+    "label": "kitchen counter8",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c9d06dc681b08692f3da.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen counter9.png",
+    "label": "kitchen counter9",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/6a7c22af94ed15c2eee0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen sink1.png",
+    "label": "kitchen sink1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/37e1b5bdf08c8b789eec.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen sink2.png",
+    "label": "kitchen sink2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ed295b6e591706ccbe7e.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen sink3.png",
+    "label": "kitchen sink3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/36f8de34ea78bcfbe68f.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen sink4.png",
+    "label": "kitchen sink4",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/804d5947c250057034f0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/kitchen sink5.png",
+    "label": "kitchen sink5",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3167305c3553faa24911.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/knife.png",
+    "label": "knife",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/66cc1fd6fb433d3c7d2b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/knives.png",
+    "label": "knives",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/32cf93e1a65cae14225b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/microwave.png",
+    "label": "microwave",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/28acd2bc9a55a05fdc4a.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/small counter.png",
+    "label": "small counter",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/77ae9984e08be2ed52cf.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/toaster.png",
+    "label": "toaster",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/d5c9cc8a7981622c1e3d.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/wall knife holder.png",
+    "label": "wall knife holder",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/520942e87a7ac693a46c.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/wall knife holder2.png",
+    "label": "wall knife holder2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/b15d05f811a7c42277ba.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/kitchen assets/wall knife holder3.png",
+    "label": "wall knife holder3",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/f3e2bc2c616b2afb0ba8.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/candle.png",
+    "label": "candle",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a1d7d27e02f8c233462e.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/clock.png",
+    "label": "clock",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/4a3e5929703b85ad5347.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/couch left1.png",
+    "label": "couch left1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/128a61f8bbafa8f606a1.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/couch left2.png",
+    "label": "couch left2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/8ff81fbaf409cbbfdb5c.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/couch right1.png",
+    "label": "couch right1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/4740aca5584b45105f91.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/couch right2.png",
+    "label": "couch right2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f43bef58b381565910f8.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/lamp1.png",
+    "label": "lamp1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/17e37f0f8e61a1441b91.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/shelf.png",
+    "label": "shelf",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b64adbd9fd398a6c3675.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/side drawerf.png",
+    "label": "side drawerf",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/53f042a490b4b54051e1.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/small bookshelf.png",
+    "label": "small bookshelf",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/cf980d8fa6350d1d53a4.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/small lamp.png",
+    "label": "small lamp",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5a7472bd0d18e41f5e08.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/small sit.png",
+    "label": "small sit",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/16de6f0b5d6b39f8d9c0.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/small table.png",
+    "label": "small table",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/08a45d5d29aa1e24e562.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/small tablet.png",
+    "label": "small tablet",
+    "pack": "cozy-interior",
+    "width": 64,
+    "height": 64,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/2260c6f69df60767bbf7.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/stand.png",
+    "label": "stand",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9c9b3d6c67819b033fd4.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/table.png",
+    "label": "table",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/cd8b80d173460a116d3a.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/table1.png",
+    "label": "table1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/04937ed5e3c764bf9d0b.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/table2.png",
+    "label": "table2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/b1b2f545d0a27131e27f.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/table4.png",
+    "label": "table4",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/15ab6ecd2d8a190c1f99.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/table5.png",
+    "label": "table5",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/663c23287f8df8055c66.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/TV stand1.png",
+    "label": "TV stand1",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/eccfb324d8fce3ccbd60.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/TV stand2.png",
+    "label": "TV stand2",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/35ed581a12d8e9f01180.webp",
+    "source": "Cozy Interior - 165+ Pixel art furniture assets/living room assets/TV.png",
+    "label": "TV",
+    "pack": "cozy-interior",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/411a12fb3dbef882c9a9.webp",
+    "source": "Free Modern Pack ( Dev Essentials ).png",
+    "label": "Free Modern Pack ( Dev Essentials )",
+    "pack": "dev-essentials",
+    "width": 848,
+    "height": 256,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/4ebf7a627c160e6492f7.webp",
+    "source": "antarcticbees_interior_free_sample.png",
+    "label": "antarcticbees interior free sample",
+    "pack": "antarcticbees",
+    "width": 208,
+    "height": 176,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a569fa771134a85b2dbc.webp",
+    "source": "tiles/floor_wood.png",
+    "label": "floor wood",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Floors"
+  },
+  {
+    "path": "optimized/48f26e072b7df00dc4b7.webp",
+    "source": "tiles/floor_carpet.png",
+    "label": "floor carpet",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Floors"
+  },
+  {
+    "path": "optimized/a4f735d6c45416a607ba.webp",
+    "source": "tiles/floor_tile.png",
+    "label": "floor tile",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Floors"
+  },
+  {
+    "path": "optimized/7494a63b0d3b3f136821.webp",
+    "source": "tiles/wall_lower.png",
+    "label": "wall lower",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/76d1a2b1db0cfdfdf62f.webp",
+    "source": "tiles/wall_cap_center.png",
+    "label": "wall cap center",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/d431849369d353b6b762.webp",
+    "source": "tiles/wall_cap_top.png",
+    "label": "wall cap top",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/888fdca71692b31cc599.webp",
+    "source": "tiles/wall_cap_left.png",
+    "label": "wall cap left",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/74eab504e7143d7e9756.webp",
+    "source": "tiles/wall_cap_right.png",
+    "label": "wall cap right",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Walls"
+  },
+  {
+    "path": "optimized/8a5467974436b8778819.webp",
+    "source": "objects/desk_monitor.png",
+    "label": "desk monitor",
+    "pack": "rubber-studio",
+    "width": 32,
+    "height": 32,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/be451db8003a5582a295.webp",
+    "source": "objects/desk.png",
+    "label": "desk",
+    "pack": "rubber-studio",
+    "width": 32,
+    "height": 32,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/b9a20c5ef23b512e0c7b.webp",
+    "source": "objects/chair_office_up.png",
+    "label": "chair office up",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 32,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/5db12cf10b5c9dbc65fc.webp",
+    "source": "objects/chair_office_down.png",
+    "label": "chair office down",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 32,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/de295b3ac87a504fb7d1.webp",
+    "source": "objects/bookshelf.png",
+    "label": "bookshelf",
+    "pack": "rubber-studio",
+    "width": 32,
+    "height": 48,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/afa71d9024e17cbb1660.webp",
+    "source": "objects/filing_cabinet.png",
+    "label": "filing cabinet",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f0621e31868544cfc10c.webp",
+    "source": "objects/plant_big.png",
+    "label": "plant big",
+    "pack": "rubber-studio",
+    "width": 32,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3e6537e6e87293710f4e.webp",
+    "source": "objects/plant_small.png",
+    "label": "plant small",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ac7bb43071139dc02086.webp",
+    "source": "objects/water_dispenser.png",
+    "label": "water dispenser",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/6a18a5cbf8b02967aea4.webp",
+    "source": "objects/printer.png",
+    "label": "printer",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c18515d97ff3311c3871.webp",
+    "source": "objects/whiteboard.png",
+    "label": "whiteboard",
+    "pack": "rubber-studio",
+    "width": 32,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/58b115b99c280d57c82d.webp",
+    "source": "objects/window.png",
+    "label": "window",
+    "pack": "rubber-studio",
+    "width": 32,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/1fece6fd058469d7aa05.webp",
+    "source": "objects/door_wood.png",
+    "label": "door wood",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 48,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/15e722cac2a15aabacdc.webp",
+    "source": "objects/clock.png",
+    "label": "clock",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/e98d0ed4eef3cbb323fa.webp",
+    "source": "objects/trash_bin.png",
+    "label": "trash bin",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a3ee23092ed99502b10e.webp",
+    "source": "objects/mug.png",
+    "label": "mug",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/605e877538bc5d748688.webp",
+    "source": "objects/laptop_open.png",
+    "label": "laptop open",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 16,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5585a0e8f5eef84d893e.webp",
+    "source": "objects/sofa.png",
+    "label": "sofa",
+    "pack": "rubber-studio",
+    "width": 48,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/19a079acb25e67561cfa.webp",
+    "source": "objects/coffee_table.png",
+    "label": "coffee table",
+    "pack": "rubber-studio",
+    "width": 32,
+    "height": 16,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/b0268455f8dedb891960.webp",
+    "source": "objects/box_stack.png",
+    "label": "box stack",
+    "pack": "rubber-studio",
+    "width": 16,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/1aec9492ef8a80a19860.webp",
+    "source": "sample_sheet.png",
+    "label": "sample sheet",
+    "pack": "rubber-studio",
+    "width": 290,
+    "height": 120,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/1ab0d10f47116b20221c.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/preview.png",
+    "label": "preview",
+    "pack": "imersa-office",
+    "width": 1200,
+    "height": 388,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/a4392ae1456f1eb41b6c.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Characters/office_worker/office_worker.png",
+    "label": "office worker",
+    "pack": "imersa-office",
+    "width": 128,
+    "height": 256,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/86416d593999459bb5e6.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Characters/office_worker/office_worker_idle.png",
+    "label": "office worker idle",
+    "pack": "imersa-office",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/2ca4a65b2c57909c97f1.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Characters/office_worker/office_worker_preview.gif",
+    "label": "office worker preview",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 128,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/04c2d282f80bbcf2279c.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Characters/office_worker/office_worker_walk.png",
+    "label": "office worker walk",
+    "pack": "imersa-office",
+    "width": 128,
+    "height": 128,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/de2704d7b218d322929f.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/office_plant/office_plant_back.png",
+    "label": "office plant back",
+    "pack": "imersa-office",
+    "width": 35,
+    "height": 56,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/37f3825946777fc0923e.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/office_plant/office_plant_front.png",
+    "label": "office plant front",
+    "pack": "imersa-office",
+    "width": 35,
+    "height": 57,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/e8a4167fd7c5bc7556bc.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/office_plant/office_plant_left.png",
+    "label": "office plant left",
+    "pack": "imersa-office",
+    "width": 36,
+    "height": 57,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/93a86831adf6f921b222.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/office_plant/office_plant_right.png",
+    "label": "office plant right",
+    "pack": "imersa-office",
+    "width": 36,
+    "height": 55,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ff7e7afa90d715ab595c.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/tall_plant/tall_plant_back.png",
+    "label": "tall plant back",
+    "pack": "imersa-office",
+    "width": 26,
+    "height": 60,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/66cb7eaa5727fcb33111.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/tall_plant/tall_plant_front.png",
+    "label": "tall plant front",
+    "pack": "imersa-office",
+    "width": 26,
+    "height": 59,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/4d81724498c805cf7b79.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/tall_plant/tall_plant_left.png",
+    "label": "tall plant left",
+    "pack": "imersa-office",
+    "width": 28,
+    "height": 57,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a787d85ccbe91f5af39c.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/tall_plant/tall_plant_right.png",
+    "label": "tall plant right",
+    "pack": "imersa-office",
+    "width": 28,
+    "height": 60,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/8784ce6e827f13a53108.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/wall_clock/wall_clock_back.png",
+    "label": "wall clock back",
+    "pack": "imersa-office",
+    "width": 32,
+    "height": 23,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c4effd5ee7660cde6a06.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/wall_clock/wall_clock_front.png",
+    "label": "wall clock front",
+    "pack": "imersa-office",
+    "width": 32,
+    "height": 23,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c5e8d0e3404e10b3af18.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/wall_clock/wall_clock_left.png",
+    "label": "wall clock left",
+    "pack": "imersa-office",
+    "width": 8,
+    "height": 44,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/6fb0f262658b15a9cb9d.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Decor/wall_clock/wall_clock_right.png",
+    "label": "wall clock right",
+    "pack": "imersa-office",
+    "width": 8,
+    "height": 44,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/8ff8d75b49e3a4d59336.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desks/office_desk/office_desk_back.png",
+    "label": "office desk back",
+    "pack": "imersa-office",
+    "width": 68,
+    "height": 53,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/6d56ca0a0f06e13de1f2.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desks/office_desk/office_desk_front.png",
+    "label": "office desk front",
+    "pack": "imersa-office",
+    "width": 68,
+    "height": 53,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/575f2e184f7b8f262ea4.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desks/office_desk/office_desk_left.png",
+    "label": "office desk left",
+    "pack": "imersa-office",
+    "width": 37,
+    "height": 83,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/8fd99d31b4ea38d68cf0.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desks/office_desk/office_desk_right.png",
+    "label": "office desk right",
+    "pack": "imersa-office",
+    "width": 37,
+    "height": 84,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/a1917cec31b8dd3f9f4b.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/coffee_mug/coffee_mug_back.png",
+    "label": "coffee mug back",
+    "pack": "imersa-office",
+    "width": 15,
+    "height": 17,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/698e5458f892820094fa.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/coffee_mug/coffee_mug_front.png",
+    "label": "coffee mug front",
+    "pack": "imersa-office",
+    "width": 15,
+    "height": 17,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f6160636063186e6c943.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/coffee_mug/coffee_mug_left.png",
+    "label": "coffee mug left",
+    "pack": "imersa-office",
+    "width": 12,
+    "height": 20,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/0c417e6e23d1a95b740b.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/coffee_mug/coffee_mug_right.png",
+    "label": "coffee mug right",
+    "pack": "imersa-office",
+    "width": 12,
+    "height": 19,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/fcb5900aebbc9e5754e2.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/desk_lamp/desk_lamp_back.png",
+    "label": "desk lamp back",
+    "pack": "imersa-office",
+    "width": 26,
+    "height": 33,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a337b9c23e11a33d6dc4.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/desk_lamp/desk_lamp_front.png",
+    "label": "desk lamp front",
+    "pack": "imersa-office",
+    "width": 26,
+    "height": 33,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3a4f95e8e3029dcf43a5.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/desk_lamp/desk_lamp_left.png",
+    "label": "desk lamp left",
+    "pack": "imersa-office",
+    "width": 16,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/0dca65e5073a602379d3.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/desk_lamp/desk_lamp_right.png",
+    "label": "desk lamp right",
+    "pack": "imersa-office",
+    "width": 16,
+    "height": 37,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3a632b53a24677e0fd87.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/paper_stack/paper_stack_back.png",
+    "label": "paper stack back",
+    "pack": "imersa-office",
+    "width": 30,
+    "height": 31,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3fbeb68f152a3035601e.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/paper_stack/paper_stack_front.png",
+    "label": "paper stack front",
+    "pack": "imersa-office",
+    "width": 30,
+    "height": 30,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/8a9bb4fd20319f51d9e7.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/paper_stack/paper_stack_left.png",
+    "label": "paper stack left",
+    "pack": "imersa-office",
+    "width": 28,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/4890222fcfe383c006cb.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Desk_Items/paper_stack/paper_stack_right.png",
+    "label": "paper stack right",
+    "pack": "imersa-office",
+    "width": 28,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/7d266281cffe8eb4de35.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Kitchen/trash_bin/trash_bin_back.png",
+    "label": "trash bin back",
+    "pack": "imersa-office",
+    "width": 20,
+    "height": 31,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/cdbcaf59bf857b4b3648.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Kitchen/trash_bin/trash_bin_front.png",
+    "label": "trash bin front",
+    "pack": "imersa-office",
+    "width": 20,
+    "height": 31,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/95daeafce3abce2b16d4.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Kitchen/trash_bin/trash_bin_left.png",
+    "label": "trash bin left",
+    "pack": "imersa-office",
+    "width": 20,
+    "height": 31,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a8937dc58f6542f48334.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Kitchen/trash_bin/trash_bin_right.png",
+    "label": "trash bin right",
+    "pack": "imersa-office",
+    "width": 20,
+    "height": 31,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/edb3ac1a70b40a559fa0.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Kitchen/water_cooler/water_cooler_back.png",
+    "label": "water cooler back",
+    "pack": "imersa-office",
+    "width": 24,
+    "height": 55,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/c2ababd8e703dca4fcce.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Kitchen/water_cooler/water_cooler_front.png",
+    "label": "water cooler front",
+    "pack": "imersa-office",
+    "width": 24,
+    "height": 55,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/47204afa4d3ab91f8ce2.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Kitchen/water_cooler/water_cooler_left.png",
+    "label": "water cooler left",
+    "pack": "imersa-office",
+    "width": 26,
+    "height": 55,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/9c3cfe8922d9c28a83d7.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Kitchen/water_cooler/water_cooler_right.png",
+    "label": "water cooler right",
+    "pack": "imersa-office",
+    "width": 26,
+    "height": 55,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/ebfc26dca81461793369.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/conference_table/conference_table_back.png",
+    "label": "conference table back",
+    "pack": "imersa-office",
+    "width": 100,
+    "height": 76,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/eeffaff901bb5cba5181.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/conference_table/conference_table_front.png",
+    "label": "conference table front",
+    "pack": "imersa-office",
+    "width": 100,
+    "height": 76,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/433902b7978da1452bc0.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/conference_table/conference_table_left.png",
+    "label": "conference table left",
+    "pack": "imersa-office",
+    "width": 68,
+    "height": 110,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/20638ae4a3d0c34daadf.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/conference_table/conference_table_right.png",
+    "label": "conference table right",
+    "pack": "imersa-office",
+    "width": 68,
+    "height": 110,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/372b8ae7b80031596e2a.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/flip_chart/flip_chart_back.png",
+    "label": "flip chart back",
+    "pack": "imersa-office",
+    "width": 28,
+    "height": 58,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/843b8076c9e469aa54ba.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/flip_chart/flip_chart_front.png",
+    "label": "flip chart front",
+    "pack": "imersa-office",
+    "width": 28,
+    "height": 37,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/aab0bbab7954aeeefe84.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/flip_chart/flip_chart_left.png",
+    "label": "flip chart left",
+    "pack": "imersa-office",
+    "width": 30,
+    "height": 57,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/1b91f47ffb393c3a2809.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/flip_chart/flip_chart_right.png",
+    "label": "flip chart right",
+    "pack": "imersa-office",
+    "width": 30,
+    "height": 57,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/652b194f21f88fa5a907.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/projector_screen/projector_screen_back.png",
+    "label": "projector screen back",
+    "pack": "imersa-office",
+    "width": 70,
+    "height": 31,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/fb346bb3afcbe4783301.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/projector_screen/projector_screen_front.png",
+    "label": "projector screen front",
+    "pack": "imersa-office",
+    "width": 70,
+    "height": 31,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/446e268b002063cf003c.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/projector_screen/projector_screen_left.png",
+    "label": "projector screen left",
+    "pack": "imersa-office",
+    "width": 10,
+    "height": 90,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/e843915b900f4224b412.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Meeting/projector_screen/projector_screen_right.png",
+    "label": "projector screen right",
+    "pack": "imersa-office",
+    "width": 9,
+    "height": 90,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/4dfb3748de6d8eeaed73.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Seating/office_chair/office_chair_back.png",
+    "label": "office chair back",
+    "pack": "imersa-office",
+    "width": 34,
+    "height": 42,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/059a930d766a6d0e01b4.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Seating/office_chair/office_chair_front.png",
+    "label": "office chair front",
+    "pack": "imersa-office",
+    "width": 34,
+    "height": 58,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/9fee4c4bc6561340733b.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Seating/office_chair/office_chair_left.png",
+    "label": "office chair left",
+    "pack": "imersa-office",
+    "width": 33,
+    "height": 55,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/e1e0c995ab92871c7689.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Seating/office_chair/office_chair_right.png",
+    "label": "office chair right",
+    "pack": "imersa-office",
+    "width": 33,
+    "height": 55,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/69541fac9a18f52fcc66.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Storage/filing_cabinet/filing_cabinet_back.png",
+    "label": "filing cabinet back",
+    "pack": "imersa-office",
+    "width": 31,
+    "height": 59,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/2dde3bd4ccd79b69f6b8.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Storage/filing_cabinet/filing_cabinet_front.png",
+    "label": "filing cabinet front",
+    "pack": "imersa-office",
+    "width": 31,
+    "height": 59,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/cc58a1e55f071562ed9e.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Storage/filing_cabinet/filing_cabinet_left.png",
+    "label": "filing cabinet left",
+    "pack": "imersa-office",
+    "width": 33,
+    "height": 58,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b64d2f0e20d19578b418.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Storage/filing_cabinet/filing_cabinet_right.png",
+    "label": "filing cabinet right",
+    "pack": "imersa-office",
+    "width": 34,
+    "height": 58,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/56305826317f73a59e09.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Tech/computer/computer_back.png",
+    "label": "computer back",
+    "pack": "imersa-office",
+    "width": 32,
+    "height": 30,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5fed824fae39999ec6a2.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Tech/computer/computer_front.png",
+    "label": "computer front",
+    "pack": "imersa-office",
+    "width": 32,
+    "height": 34,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/11a4eb60c12694b60880.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Tech/computer/computer_left.png",
+    "label": "computer left",
+    "pack": "imersa-office",
+    "width": 24,
+    "height": 47,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5e61742c99a9b9e9e8c6.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Tech/computer/computer_right.png",
+    "label": "computer right",
+    "pack": "imersa-office",
+    "width": 24,
+    "height": 48,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/46a55228eba8c8bff54c.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Tech/laptop/laptop_back.png",
+    "label": "laptop back",
+    "pack": "imersa-office",
+    "width": 24,
+    "height": 19,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/db138245860254e25b51.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Tech/laptop/laptop_front.png",
+    "label": "laptop front",
+    "pack": "imersa-office",
+    "width": 24,
+    "height": 31,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/31513dab2ecf942b5d08.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Tech/laptop/laptop_left.png",
+    "label": "laptop left",
+    "pack": "imersa-office",
+    "width": 23,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/01bd572e8152de2d2e27.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/Tech/laptop/laptop_right.png",
+    "label": "laptop right",
+    "pack": "imersa-office",
+    "width": 23,
+    "height": 32,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/fd5970b61dc8a893c21e.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/_Atlases/props_decor.png",
+    "label": "props decor",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 60,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/56af53b46cfe0af59301.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/_Atlases/props_desk_items.png",
+    "label": "props desk items",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 37,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/6f505dcb44b813f6e602.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/_Atlases/props_desks.png",
+    "label": "props desks",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 84,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/8085bd144e65b1839fc3.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/_Atlases/props_kitchen.png",
+    "label": "props kitchen",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 55,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/8e47fc9ad5730bd7fdc5.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/_Atlases/props_meeting.png",
+    "label": "props meeting",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 142,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/2049f888d1601d0e1ff9.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/_Atlases/props_seating.png",
+    "label": "props seating",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 58,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/16fad3ca5c010502670c.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/_Atlases/props_storage.png",
+    "label": "props storage",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 59,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5ba58a0241b3a9914cbd.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Props/_Atlases/props_tech.png",
+    "label": "props tech",
+    "pack": "imersa-office",
+    "width": 512,
+    "height": 48,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/b6e59f34b3806c1b3dba.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_preview.png",
+    "label": "meeting room preview",
+    "pack": "imersa-office",
+    "width": 288,
+    "height": 288,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/047da8ce4443dbd69234.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props.png",
+    "label": "meeting room props",
+    "pack": "imersa-office",
+    "width": 493,
+    "height": 74,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/bc4e68d18646b0c0b7a4.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_tileset.png",
+    "label": "meeting room tileset",
+    "pack": "imersa-office",
+    "width": 256,
+    "height": 64,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/45c6eedee5088ccad5be.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/conference_table_front.png",
+    "label": "conference table front",
+    "pack": "imersa-office",
+    "width": 98,
+    "height": 74,
+    "category": "Desks & tables"
+  },
+  {
+    "path": "optimized/b523917fd55a6d605197.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/flip_chart_right.png",
+    "label": "flip chart right",
+    "pack": "imersa-office",
+    "width": 28,
+    "height": 55,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/fd338b82eed7fdf2e699.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/laptop_front.png",
+    "label": "laptop front",
+    "pack": "imersa-office",
+    "width": 22,
+    "height": 29,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/3e308c82d319f524ada2.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/office_chair_back.png",
+    "label": "office chair back",
+    "pack": "imersa-office",
+    "width": 32,
+    "height": 40,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/c224234be6c0ccccbb16.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/office_chair_front.png",
+    "label": "office chair front",
+    "pack": "imersa-office",
+    "width": 32,
+    "height": 56,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/93aba87344a4fcf00a61.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/office_chair_left.png",
+    "label": "office chair left",
+    "pack": "imersa-office",
+    "width": 31,
+    "height": 53,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/62968754f89f69aa0ffa.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/office_chair_right.png",
+    "label": "office chair right",
+    "pack": "imersa-office",
+    "width": 31,
+    "height": 53,
+    "category": "Chairs"
+  },
+  {
+    "path": "optimized/7c77dc14945902bcfecf.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/office_plant_front.png",
+    "label": "office plant front",
+    "pack": "imersa-office",
+    "width": 33,
+    "height": 55,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/f5a8a24fed92dc42b856.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/paper_stack_front.png",
+    "label": "paper stack front",
+    "pack": "imersa-office",
+    "width": 28,
+    "height": 28,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/d3bdeadacba96f13a84a.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/projector_screen_front.png",
+    "label": "projector screen front",
+    "pack": "imersa-office",
+    "width": 68,
+    "height": 29,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a6fbf961358dd279065f.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/tall_plant_front.png",
+    "label": "tall plant front",
+    "pack": "imersa-office",
+    "width": 24,
+    "height": 57,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/a39f7dfcf4637b9dd7da.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/wall_clock_front.png",
+    "label": "wall clock front",
+    "pack": "imersa-office",
+    "width": 30,
+    "height": 22,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/5b0b35a3d4f43115fc7f.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Rooms/Meeting_Room/meeting_room_props/water_cooler_left.png",
+    "label": "water cooler left",
+    "pack": "imersa-office",
+    "width": 24,
+    "height": 53,
+    "category": "Other sprites"
+  },
+  {
+    "path": "optimized/6cc0cba319221e51cae7.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Tilesets/Floors/office_floors_preview.png",
+    "label": "office floors preview",
+    "pack": "imersa-office",
+    "width": 400,
+    "height": 128,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/7d38db726242b47aeb9e.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Tilesets/Floors/office_floors_tileset.png",
+    "label": "office floors tileset",
+    "pack": "imersa-office",
+    "width": 96,
+    "height": 32,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/14be6837bfdfec9f6a4e.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Tilesets/Walls_Plain/office_walls_preview.png",
+    "label": "office walls preview",
+    "pack": "imersa-office",
+    "width": 320,
+    "height": 288,
+    "category": "Sheets & previews"
+  },
+  {
+    "path": "optimized/0ab310157ea10ece1a49.webp",
+    "source": "Office_Pixel_Art_Free_v1.0/Tilesets/Walls_Plain/office_walls_tileset.png",
+    "label": "office walls tileset",
+    "pack": "imersa-office",
+    "width": 256,
+    "height": 128,
+    "category": "Sheets & previews"
+  }
+]

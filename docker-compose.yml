@@ -1,0 +1,24 @@
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: gamesaas-postgres
+    restart: always
+    ports:
+      - "5433:5432" # Maps host port 5433 to container port 5432 (5432 is used by native PostgreSQL)
+    environment:
+      POSTGRES_USER: gamesaas_user
+      POSTGRES_PASSWORD: gamesaas_password
+      POSTGRES_DB: gamesaas_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data # Named volume for persistence
+
+  redis:
+    image: redis:7-alpine
+    container_name: gamesaas-redis
+    restart: always
+    ports:
+      - "6379:6379" # Maps host port 6379 to container port 6379
+
+volumes:
+  postgres_data: # Declares the named volume so data survives container restarts

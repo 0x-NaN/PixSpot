@@ -1,0 +1,11 @@
+.character-creator { max-width: 690px; width: 100%; align-self: center; }
+.character-creator h1 { font-size: 1.65rem; margin-bottom: .35rem; }
+.character-editor { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.character-preview { display: grid; justify-items: center; min-width: 150px; padding: .6rem; background: #202630; border-radius: 6px; overflow-wrap: anywhere; }
+.character-preview img { image-rendering: pixelated; }
+.character-options { flex: 1 1 240px; display: grid; gap: .7rem; }
+.character-options fieldset { border: 1px solid #656872; border-radius: 6px; padding: .55rem; min-width: 0; }
+.character-options legend { padding-inline: .3rem; }
+.character-choice { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem; cursor: pointer; text-transform: capitalize; }
+.character-choice input { accent-color: #f8b65e; flex: none; }
+.character-creator a { color: #f8b65e; }

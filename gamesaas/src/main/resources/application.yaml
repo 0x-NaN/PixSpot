@@ -1,0 +1,36 @@
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/gamesaas_db}
+    username: ${SPRING_DATASOURCE_USERNAME:gamesaas_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:gamesaas_password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update # TEMPORARY for Phase 1: Creates/updates tables automatically
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true # Makes the printed SQL readable
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:}
+    expiration-ms: 86400000 # 24 hours
+  ops:
+    key: ${APP_OPS_KEY:}
+  redis:
+    uri: ${APP_REDIS_URI:redis://localhost:6379}
+  allowed-origins: ${APP_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  env: ${APP_ENV:local}
+
+server:
+  port: ${PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+# this feels weird to me...coz like uh...oh well IDK yaml man 
+# it's just indented and more flexible version of JSON
