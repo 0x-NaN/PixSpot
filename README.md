@@ -1,6 +1,7 @@
 # PixSpot: Real-Time Multiplayer Virtual Office & Arcade Engine
 
 [![Live Demo](https://img.shields.io/badge/Live_App-pixspot.pages.dev-F38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pixspot.pages.dev)
+[![CI](https://github.com/0x-NaN/PixSpot/actions/workflows/ci.yml/badge.svg)](https://github.com/0x-NaN/PixSpot/actions/workflows/ci.yml)
 ![Frontend](https://img.shields.io/badge/Frontend-React_19_+_TS-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Backend](https://img.shields.io/badge/Backend-Spring_Boot_4.2-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
 ![Runtime](https://img.shields.io/badge/Runtime-Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
@@ -13,7 +14,7 @@
 Built as a backend-focused full-stack engineering showcase, the system centers on **JWT authentication**, **role-based room access**, **server-authoritative movement**, **Redis-backed live presence**, **STOMP fan-out**, **rate limiting**, **ops telemetry**, and **graceful room teardown**.
 
 > **Live Deployment:** **[https://pixspot.pages.dev](https://pixspot.pages.dev)**  
-> *Hosted on free tiers (`Cloudflare Pages` + `Render` + `Neon` + `Upstash`). If the Render backend is waking from sleep, the initial request typically takes 30–50 seconds. Click **Try Live Demo as Guest** for instant one-click entry.*
+> *Hosted on `Cloudflare Pages` + `Render` + `Neon` + `Upstash`, with an UptimeRobot monitor pinging `/api/health` every 5 minutes to keep the Render container warm. Click **Try Live Demo as Guest** for instant one-click entry.*
 
 ---
 
@@ -90,7 +91,17 @@ flowchart LR
 | **Backend** | Spring Boot 4.2, Java 21, Spring Security, Spring WebSocket/STOMP, Spring Data JPA |
 | **Data & State** | PostgreSQL 16 (Neon), Redis / Redisson (Upstash) |
 | **Auth & Security** | JJWT 0.12 (stateless JWTs and ephemeral guest claims), CORS origin allowlisting, HTML escaping |
-| **Infrastructure** | Cloudflare Pages (static edge), Render (Docker container), Docker Compose (local dev) |
+| **CI & Testing** | GitHub Actions, JUnit 5, Mockito, Maven Wrapper, oxlint, Vite |
+| **Infrastructure** | Cloudflare Pages (static edge), Render (Docker container), UptimeRobot keep-alive, Docker Compose (local dev) |
+
+---
+
+## ✅ Automated Testing & CI
+
+GitHub Actions (`.github/workflows/ci.yml`) runs automated backend and frontend checks on every push and pull request to `main`:
+
+- **Backend (`./mvnw test`):** Spins up ephemeral PostgreSQL 16 and Redis 7 service containers to verify Spring Boot context startup (`GamesaasApplicationTests`) alongside unit tests (`GameSocketControllerMovementTests`) covering single-cardinal steps, multi-tile teleport rejection, diagonal move rejection, grid boundary checks, solid-tile collision rejection, unjoined-room isolation, the 95 ms move throttle, and chat HTML-escaping and rate limits.
+- **Frontend (`npm run lint` & `npm run build`):** Validates TypeScript types, oxlint rules, and the production Vite bundle.
 
 ---
 
@@ -145,6 +156,7 @@ A local concurrency harness tested **20 simultaneous STOMP sessions** (12 regist
 
 ```text
 .
+├── .github/workflows/ci.yml  # GitHub Actions CI (Maven JUnit tests + Vite lint/build)
 ├── readme_pics/              # Portfolio screenshots embedded in README
 │   ├── arcade.jpg
 │   ├── customization.jpg
@@ -152,8 +164,7 @@ A local concurrency harness tested **20 simultaneous STOMP sessions** (12 regist
 │   ├── hero-multiplayer_2.jpg
 │   └── SingleSolo.jpg
 ├── frontend/                 # React 19 SPA, Canvas renderer, sprite previews, arcade UI
-├── gamesaas/                 # Spring Boot 4.2 API, STOMP handlers, Redis services, Dockerfile
-├── assets/                   # Source texture archives and sprite preparation scripts
+├── gamesaas/                 # Spring Boot 4.2 API, STOMP handlers, Redis services, JUnit tests, Dockerfile
 ├── db/schema.sql             # Production PostgreSQL schema definition
 ├── docker-compose.yml        # Local PostgreSQL 16 + Redis 7 services
 ├── render.yaml               # Render backend deployment spec
@@ -199,7 +210,7 @@ Open `http://localhost:5173` and click **Try Live Demo as Guest**, or register a
 Deployed across **Cloudflare Pages + Render + Neon + Upstash** (see [DEPLOYMENT.md](DEPLOYMENT.md) for environment setup):
 
 - **Cloudflare Pages:** Builds `frontend/` with `VITE_API_URL` and `VITE_WS_URL` compiled into the static bundle at `https://pixspot.pages.dev`.
-- **Render:** Runs the multi-stage Maven/JRE container from `gamesaas/Dockerfile` under `SPRING_PROFILES_ACTIVE=prod`.
+- **Render & UptimeRobot:** Runs the multi-stage Maven/JRE container from `gamesaas/Dockerfile` under `SPRING_PROFILES_ACTIVE=prod`, kept warm via a 5-minute UptimeRobot check on `/api/health`.
 - **Neon PostgreSQL:** Stores users, rooms, tile layouts, and inventory with `spring.jpa.hibernate.ddl-auto=validate`.
 - **Upstash Redis:** Manages live room presence, player coordinates, and arcade high scores over TLS (`rediss://`).
 
@@ -209,7 +220,7 @@ Deployed across **Cloudflare Pages + Render + Neon + Upstash** (see [DEPLOYMENT.
 
 - **Single-Instance STOMP Broker:** Real-time fan-out uses Spring's in-memory simple STOMP broker paired with Redis state snapshots. Scaling horizontally across multiple backend containers would require an external STOMP relay (such as RabbitMQ) or Redis Pub/Sub cross-node broadcasting.
 - **Session Reconnection & History:** Transient WebSocket disconnects auto-reconnect and rehydrate live player positions from Redis, but missed room chat messages are not replayed from persistent storage.
-- **Free-Tier Cold Starts:** Render's free container spins down after 15 minutes of inactivity, causing a ~30–50 second JVM cold start on the first request unless kept warm via periodic `/api/health` checks.
+- **Free-Tier Hosting Constraints:** Render's free container spins down after 15 minutes of inactivity (~30–50s JVM spin-up when idle); an UptimeRobot monitor pings `/api/health` every 5 minutes to keep the container warm during active demo periods.
 - **Ephemeral `DEMO01` State:** Guest sessions bypass PostgreSQL persistence by design; layout edits in the shared demo room reset upon container restart rather than persisting like registered user rooms.
 
 ---
