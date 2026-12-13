@@ -75,7 +75,10 @@ flowchart LR
 |-- frontend/                 React SPA, canvas renderer, room UI, arcade
 |-- gamesaas/                 Spring Boot API, WebSocket handlers, services
 |-- assets/                   Source texture archives and sprite preparation scripts
+|-- db/schema.sql             Production PostgreSQL schema dump
 |-- docker-compose.yml        Local PostgreSQL + Redis
+|-- render.yaml               Render backend Blueprint
+|-- netlify.toml              Netlify frontend build and SPA fallback
 |-- DEPLOYMENT.md             Production environment and schema checklist
 |-- PROGRESS.md               Build, verification, and stress-test log
 `-- README.md
@@ -175,13 +178,13 @@ This is a local Docker/loopback benchmark, not a production SLA. The value is th
 
 ## Production
 
-The deployment checklist lives in [DEPLOYMENT.md](DEPLOYMENT.md). Summary:
+The deployment checklist lives in [DEPLOYMENT.md](DEPLOYMENT.md). The selected stack is **Netlify + Render + Neon + Upstash**:
 
-- Frontend on Vercel or Netlify with `VITE_API_URL` and `VITE_WS_URL` set before build.
-- Spring Boot on Render (or similar) with `SPRING_PROFILES_ACTIVE=prod`.
-- Neon PostgreSQL with schema DDL applied before enabling `ddl-auto: validate`.
-- Upstash Redis using a `rediss://` URL.
-- Exact frontend origins in `APP_ALLOWED_ORIGINS`; independent `APP_JWT_SECRET` and `APP_OPS_KEY`.
+- Netlify builds the Vite frontend with `netlify.toml`; set `VITE_API_URL` and `VITE_WS_URL` before build.
+- Render runs the Spring Boot API from `gamesaas/Dockerfile` using `render.yaml`, with `SPRING_PROFILES_ACTIVE=prod`.
+- Neon PostgreSQL schema is applied from `db/schema.sql` before enabling `ddl-auto: validate`.
+- Upstash Redis uses a `rediss://` URL for TLS.
+- Set exact frontend origins in `APP_ALLOWED_ORIGINS`; use independent `APP_JWT_SECRET` and `APP_OPS_KEY`.
 - Post-deploy smoke test over HTTPS/WSS, including guest entry and a two-client move/chat check.
 
 ## Texture Pack Credits

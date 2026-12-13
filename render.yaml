@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: pixspot-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./gamesaas/Dockerfile
+    dockerContext: ./gamesaas
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: APP_REDIS_URI
+        sync: false
+      - key: APP_JWT_SECRET
+        sync: false
+      - key: APP_OPS_KEY
+        sync: false
+      - key: APP_ALLOWED_ORIGINS
+        sync: false
