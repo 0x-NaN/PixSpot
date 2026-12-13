@@ -205,6 +205,15 @@ Deployed across **Cloudflare Pages + Render + Neon + Upstash** (see [DEPLOYMENT.
 
 ---
 
+## ⚠️ Known Limitations & Trade-Offs
+
+- **Single-Instance STOMP Broker:** Real-time fan-out uses Spring's in-memory simple STOMP broker paired with Redis state snapshots. Scaling horizontally across multiple backend containers would require an external STOMP relay (such as RabbitMQ) or Redis Pub/Sub cross-node broadcasting.
+- **Session Reconnection & History:** Transient WebSocket disconnects auto-reconnect and rehydrate live player positions from Redis, but missed room chat messages are not replayed from persistent storage.
+- **Free-Tier Cold Starts:** Render's free container spins down after 15 minutes of inactivity, causing a ~30–50 second JVM cold start on the first request unless kept warm via periodic `/api/health` checks.
+- **Ephemeral `DEMO01` State:** Guest sessions bypass PostgreSQL persistence by design; layout edits in the shared demo room reset upon container restart rather than persisting like registered user rooms.
+
+---
+
 ## 🎨 Texture Pack Credits
 
 Pixel-art environment and furniture sprites are adapted from six itch.io asset packs. All credit belongs to their respective creators. Standalone assets from this repository may not be extracted or redistributed.
