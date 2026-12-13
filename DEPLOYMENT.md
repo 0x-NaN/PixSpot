@@ -4,14 +4,14 @@ Set `SPRING_PROFILES_ACTIVE=prod` on the backend. The production profile validat
 
 For the character creator, run `ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_style varchar(24);` on an existing production schema before rollout.
 
-For room lighting, run:
+The current `Room` entity still maps the room-lighting columns, so a validating production schema needs them even though the V1 UI renders day/night windows from the browser clock. Run:
 
 ```sql
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS lighting_zone varchar(80);
 ALTER TABLE rooms ADD COLUMN IF NOT EXISTS lights_on_until timestamptz;
 ```
 
-Rooms use UTC until the owner enters and syncs their browser time zone. Daylight runs from 06:00 to 19:00; a night light switch resets at dawn.
+The lighting API remains for schema/API compatibility; the first-edition UI does not expose a shared light switch.
 
 | Backend variable | Value |
 | --- | --- |
