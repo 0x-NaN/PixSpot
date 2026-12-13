@@ -26,3 +26,5 @@ logs/
 Thumbs.db
 
 neon_init.sql
+
+assets/
