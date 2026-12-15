@@ -35,7 +35,15 @@ public class RedisConfig
         {
             throw new IllegalArgumentException("APP_REDIS_URI must be a redis:// or rediss:// host:port URI");
         }
-        var server=config.useSingleServer().setAddress(uri.getScheme()+"://"+uri.getHost()+":"+uri.getPort());
+        var server=config.useSingleServer()
+                .setAddress(uri.getScheme()+"://"+uri.getHost()+":"+uri.getPort())
+                // Keep idle footprint minimal for Upstash free-tier command quotas.
+                .setConnectionPoolSize(6)
+                .setConnectionMinimumIdleSize(1)
+                .setSubscriptionConnectionPoolSize(4)
+                .setSubscriptionConnectionMinimumIdleSize(1)
+                .setIdleConnectionTimeout(60_000)
+                .setPingConnectionInterval(0);
         if (uri.getPath().length()>1) server.setDatabase(Integer.parseInt(uri.getPath().substring(1)));
         if (uri.getRawUserInfo()!=null)
         {

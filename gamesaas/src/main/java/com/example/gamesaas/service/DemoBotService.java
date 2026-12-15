@@ -4,8 +4,6 @@ import com.example.gamesaas.dto.SocketDtos;
 import com.example.gamesaas.dto.SocketDtos.ChatEvent;
 import com.example.gamesaas.dto.SocketDtos.PlayerState;
 import com.example.gamesaas.dto.SocketDtos.RoomEvent;
-import com.example.gamesaas.model.Room;
-import com.example.gamesaas.repository.RoomRepository;
 import org.redisson.api.RMap;
 import org.redisson.api.RedissonClient;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -22,6 +20,7 @@ public class DemoBotService
     private static final String BOT_USERNAME="OfficeBot";
     private static final double PROXIMITY_RADIUS=5.0;
     private static final int TIP_INTERVAL_TICKS=8;
+    private static final int IDLE_BACKOFF_TICKS=9; // Check every 15s instead of 1.5s when empty
 
     private static final List<int[]> PATROL_PATH=List.of(
             new int[]{4, 5}, new int[]{5, 5}, new int[]{6, 5}, new int[]{7, 5},
@@ -38,7 +37,6 @@ public class DemoBotService
             "Toggle Focus Shield or step on a POD tile to mute chat without missing whispers."
     );
 
-    private final RoomRepository roomRepository;
     private final RoomService roomService;
     private final RedissonClient redissonClient;
     private final SimpMessagingTemplate messagingTemplate;
@@ -46,10 +44,11 @@ public class DemoBotService
     private int patrolIndex=0;
     private int ticksSinceTip=6;
     private int tipIndex=0;
+    private int idleSkipRemaining=0;
+    private boolean botPresent=true;
 
-    public DemoBotService(RoomRepository roomRepository, RoomService roomService, RedissonClient redissonClient, SimpMessagingTemplate messagingTemplate)
+    public DemoBotService(RoomService roomService, RedissonClient redissonClient, SimpMessagingTemplate messagingTemplate)
     {
-        this.roomRepository=roomRepository;
         this.roomService=roomService;
         this.redissonClient=redissonClient;
         this.messagingTemplate=messagingTemplate;
@@ -58,13 +57,18 @@ public class DemoBotService
     @Scheduled(fixedDelay=1500)
     public void patrolTick()
     {
-        Room demoRoom=roomRepository.findByCode(RoomService.DEMO_CODE).orElse(null);
-        if (demoRoom==null)
+        if (idleSkipRemaining>0)
+        {
+            idleSkipRemaining--;
+            return;
+        }
+
+        Long roomId=roomService.getDemoRoomId();
+        if (roomId==null)
         {
             return;
         }
 
-        Long roomId=demoRoom.getId();
         RMap<String, PlayerState> players=redissonClient.getMap("room:"+roomId+":players");
         Collection<PlayerState> occupants=SocketDtos.snapshot(players.readAllValues());
 
@@ -75,17 +79,21 @@ public class DemoBotService
         String botKey=String.valueOf(BOT_USER_ID);
         if (humans.isEmpty())
         {
-            // Zero idle traffic when no humans are in the demo office.
-            Object removed=players.remove(botKey);
-            if (removed!=null)
+            if (botPresent)
             {
-                PlayerState leftBot=SocketDtos.toPlayerState(removed);
-                if (leftBot!=null)
+                Object removed=players.remove(botKey);
+                botPresent=false;
+                if (removed!=null)
                 {
-                    messagingTemplate.convertAndSend("/topic/room."+roomId, new RoomEvent("LEFT", leftBot, SocketDtos.snapshot(players.readAllValues())));
+                    PlayerState leftBot=SocketDtos.toPlayerState(removed);
+                    if (leftBot!=null)
+                    {
+                        messagingTemplate.convertAndSend("/topic/room."+roomId, new RoomEvent("LEFT", leftBot, SocketDtos.snapshot(players.readAllValues())));
+                    }
                 }
             }
             ticksSinceTip=6;
+            idleSkipRemaining=IDLE_BACKOFF_TICKS;
             return;
         }
 
@@ -95,11 +103,11 @@ public class DemoBotService
             return;
         }
 
-        boolean wasPresent=players.containsKey(botKey);
         PlayerState botState=new PlayerState(BOT_USER_ID, BOT_USERNAME, target[0], target[1]);
         players.put(botKey, botState);
 
-        String eventType=wasPresent ? "MOVED" : "JOINED";
+        String eventType=botPresent ? "MOVED" : "JOINED";
+        botPresent=true;
         messagingTemplate.convertAndSend("/topic/room."+roomId, new RoomEvent(eventType, botState, SocketDtos.snapshot(players.readAllValues())));
 
         ticksSinceTip++;
